@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -13,14 +12,22 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
-      <nav class="site-nav">
+      <a href="index.html" class="site-header__logo">SPORTZONE</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html" class="site-nav__link">Главная</a></li>
-          <li><a href="catalog.html" class="site-nav__link site-nav__link--active">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link">Товары</a></li>
-          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
-          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+          <li>
+            <a href="index.html" class="site-nav__link">Главная</a>
+          </li>
+          <li>
+            <a href="catalog.html" class="site-nav__link site-nav__link--active">Каталог</a>
+          </li>
+          <li>
+            <a href="order.html" class="site-nav__link">Заказать</a>
+          </li>
+          <li>
+            <a href="contacts.html" class="site-nav__link">Контакты</a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -28,52 +35,133 @@
 
   <main>
     <section class="section">
-      <h1>Каталог спортивных товаров</h1>
-      <p>Выбирай экипировку и инвентарь для своих тренировок.</p>
+      <div class="container">
+        <h1>Каталог спортивных товаров</h1>
+        <p>
+          Выбирайте качественные товары для тренировок,
+          фитнеса и активного образа жизни.
+        </p>
+      </div>
+    </section>
 
-      <div class="catalog-layout">
-        <aside class="catalog-filters">
-          <h2>Категории</h2>
-          <ul>
-            <li><a href="#shoes">Обувь</a></li>
-            <li><a href="#equipment">Инвентарь</a></li>
-            <li><a href="#clothes">Одежда</a></li>
-          </ul>
-        </aside>
+    <section class="catalog-layout">
+      <aside class="catalog-filters">
+        <h2>Категории</h2>
+
+        <ul>
+          <li><a href="#shoes">Обувь</a></li>
+          <li><a href="#equipment">Спортивный инвентарь</a></li>
+          <li><a href="#clothes">Товары для фитнеса</a></li>
+        </ul>
+      </aside>
+
+      <section class="catalog-products">
+        <h2>Все товары</h2>
 
         <div class="products-grid">
+
           <article class="product-card" id="shoes">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Красные беговые кроссовки">
-            <h2 class="product-card__title">Беговые кроссовки</h2>
-            <p class="product-card__description">Лёгкая обувь для бега и повседневных тренировок.</p>
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+              >
+              <source
+                media="(min-width: 601px)"
+                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
+              >
+              <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+                srcset="
+                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400 400w,
+                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700 700w,
+                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000 1000w
+                "
+                sizes="(max-width: 600px) 100vw, 50vw"
+                alt="Красные беговые кроссовки"
+                loading="lazy"
+              >
+            </picture>
+
+            <h3 class="product-card__title">Беговые кроссовки</h3>
+            <p class="product-card__description">
+              Лёгкая обувь для бега и повседневных тренировок.
+            </p>
             <p class="product-card__price">6 990 ₽</p>
             <a href="product.html" class="product-card__button">Подробнее</a>
           </article>
 
           <article class="product-card" id="equipment">
-            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700" alt="Гантели для тренировок">
-            <h2 class="product-card__title">Набор гантелей</h2>
-            <p class="product-card__description">Инвентарь для силовых занятий дома и в зале.</p>
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500"
+              >
+              <source
+                media="(min-width: 601px)"
+                srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900"
+              >
+              <img
+                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700"
+                srcset="
+                  https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400 400w,
+                  https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700 700w,
+                  https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1000 1000w
+                "
+                sizes="(max-width: 600px) 100vw, 50vw"
+                alt="Гантели для тренировок"
+                loading="lazy"
+              >
+            </picture>
+
+            <h3 class="product-card__title">Набор гантелей</h3>
+            <p class="product-card__description">
+              Инвентарь для силовых занятий дома и в зале.
+            </p>
             <p class="product-card__price">3 490 ₽</p>
             <a href="product.html" class="product-card__button">Подробнее</a>
           </article>
 
           <article class="product-card" id="clothes">
-            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700" alt="Спортивная одежда для тренировок">
-            <h2 class="product-card__title">Коврик для фитнеса</h2>
-            <p class="product-card__description">Удобный коврик для йоги, растяжки и фитнеса.</p>
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500"
+              >
+              <source
+                media="(min-width: 601px)"
+                srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900"
+              >
+              <img
+                src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700"
+                srcset="
+                  https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400 400w,
+                  https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700 700w,
+                  https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000 1000w
+                "
+                sizes="(max-width: 600px) 100vw, 50vw"
+                alt="Коврик для фитнеса"
+                loading="lazy"
+              >
+            </picture>
+
+            <h3 class="product-card__title">Коврик для фитнеса</h3>
+            <p class="product-card__description">
+              Удобный коврик для йоги, растяжки и фитнеса.
+            </p>
             <p class="product-card__price">1 590 ₽</p>
             <a href="product.html" class="product-card__button">Подробнее</a>
           </article>
+
         </div>
-      </div>
+      </section>
     </section>
   </main>
 
-  <footer>
-    <p><strong>SPORTZONE</strong> — магазин спортивных товаров</p>
-    <p>© 2026 SPORTZONE. Все права защищены.</p>
-    <p><a href="contacts.html">Связаться с нами</a></p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 SPORTZONE. Все права защищены.</p>
+    </div>
   </footer>
 
 </body>

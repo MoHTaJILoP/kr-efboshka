@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Оформление заказа в интернет-магазине SPORTZONE.">
+  <meta name="description" content="Оформление заказа спортивных товаров SPORTZONE.">
   <title>Оформление заказа — SPORTZONE</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -13,13 +12,13 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
-      <nav class="site-nav">
+      <a href="index.html" class="site-header__logo">SPORTZONE</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a href="index.html" class="site-nav__link">Главная</a></li>
           <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link">Товары</a></li>
-          <li><a href="order.html" class="site-nav__link site-nav__link--active">Заказ</a></li>
+          <li><a href="order.html" class="site-nav__link site-nav__link--active">Заказать</a></li>
           <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
         </ul>
       </nav>
@@ -28,63 +27,99 @@
 
   <main>
     <section class="section">
-      <h1>Оформление заказа</h1>
-      <p>Заполни форму, и мы свяжемся с тобой для подтверждения заказа.</p>
+      <div class="container">
+        <h1>Оформление заказа</h1>
+        <p>Заполните форму, чтобы оформить заказ на спортивные товары.</p>
 
-      <form class="order-form" action="#" method="post">
-        <div class="form-group">
-          <label for="customer-name">Имя и фамилия</label>
-          <input type="text" id="customer-name" name="customer-name" placeholder="Например, Иван Иванов" required>
-        </div>
+        <form class="order-form" action="#" method="post">
 
-        <div class="form-group">
-          <label for="customer-email">Электронная почта</label>
-          <input type="email" id="customer-email" name="customer-email" placeholder="example@mail.ru" required>
-        </div>
+          <div class="form-group">
+            <label for="customer-name">Ваше имя</label>
+            <input
+              type="text"
+              id="customer-name"
+              name="customer-name"
+              placeholder="Введите ваше имя"
+              required
+            >
+          </div>
 
-        <div class="form-group">
-          <label for="customer-phone">Телефон</label>
-          <input type="tel" id="customer-phone" name="customer-phone" placeholder="+7 (999) 123-45-67" required>
-        </div>
+          <div class="form-group">
+            <label for="customer-email">Электронная почта</label>
+            <input
+              type="email"
+              id="customer-email"
+              name="customer-email"
+              placeholder="example@mail.com"
+              required
+            >
+          </div>
 
-        <div class="form-group">
-          <label for="product">Выбери товар</label>
-          <select id="product" name="product" required>
-            <option value="">Выбери товар</option>
-            <option value="Кроссовки">Беговые кроссовки — 6 990 ₽</option>
-            <option value="Гантели">Набор гантелей — 3 490 ₽</option>
-            <option value="Коврик">Коврик для фитнеса — 1 590 ₽</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="customer-phone">Телефон</label>
+            <input
+              type="tel"
+              id="customer-phone"
+              name="customer-phone"
+              placeholder="+7 (999) 123-45-67"
+              required
+            >
+          </div>
 
-        <div class="form-group">
-          <label for="quantity">Количество</label>
-          <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required>
-        </div>
+          <div class="form-group">
+            <label for="product">Выберите товар</label>
+            <select id="product" name="product" required>
+              <option value="">Выберите товар</option>
+              <option value="shoes">Беговые кроссовки</option>
+              <option value="dumbbells">Набор гантелей</option>
+              <option value="mat">Коврик для фитнеса</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label for="delivery">Способ получения</label>
-          <select id="delivery" name="delivery" required>
-            <option value="">Выбери способ получения</option>
-            <option value="Доставка">Доставка курьером</option>
-            <option value="Самовывоз">Самовывоз</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="quantity">Количество</label>
+            <input
+              type="number"
+              id="quantity"
+              name="quantity"
+              min="1"
+              value="1"
+              required
+            >
+          </div>
 
-        <div class="form-group">
-          <label for="comment">Комментарий к заказу</label>
-          <textarea id="comment" name="comment" rows="4" placeholder="Дополнительная информация"></textarea>
-        </div>
+          <div class="form-group">
+            <label for="delivery">Способ доставки</label>
+            <select id="delivery" name="delivery" required>
+              <option value="">Выберите способ доставки</option>
+              <option value="courier">Курьерская доставка</option>
+              <option value="pickup">Самовывоз</option>
+            </select>
+          </div>
 
-        <button type="submit" class="button button--primary">Отправить заказ</button>
-      </form>
+          <div class="form-group">
+            <label for="comment">Комментарий к заказу</label>
+            <textarea
+              id="comment"
+              name="comment"
+              rows="4"
+              placeholder="Дополнительная информация"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="product-card__button">
+            Оформить заказ
+          </button>
+
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p><strong>SPORTZONE</strong> — магазин спортивных товаров</p>
-    <p>© 2026 SPORTZONE. Все права защищены.</p>
-    <p><a href="contacts.html">Связаться с нами</a></p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 SPORTZONE. Все права защищены.</p>
+    </div>
   </footer>
 
 </body>
