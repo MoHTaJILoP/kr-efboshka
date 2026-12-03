@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 :root {
   /* Основные цвета проекта */
   --color-bg: #ffffff;
@@ -30,11 +33,6 @@
   --container-width: 1100px;
 }
 
-/* 
-  Универсальное правило для всех элементов.
-  border-box делает расчёт размеров более понятным:
-  width включает content, padding и border.
-*/
 /* ===============================
    2. Базовые стили
    =============================== */
@@ -272,6 +270,7 @@ a:focus-visible {
 }
 
 
+<<<<<<< HEAD
 .order-form__field {
   margin-bottom: var(--space-md);
 }
@@ -310,6 +309,8 @@ a:focus-visible {
   margin-top: var(--space-lg);
 }
  
+=======
+>>>>>>> origin/main
 .order-dialog {
   width: min(100% - 32px, 560px);
   padding: var(--space-lg);
@@ -327,14 +328,20 @@ a:focus-visible {
 }
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 .form-actions {
   display: flex;
   gap: 12px;
   margin-top: 20px;
 }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 .success-message {
   max-width: var(--container-width);
   margin: var(--space-lg) auto;
