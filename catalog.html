@@ -1,111 +1,80 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-  <title>Каталог товаров — Учебный интернет-магазин</title>
+  <meta name="description" content="Каталог спортивных товаров SPORTZONE.">
+  <title>Каталог — SPORTZONE</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-  <header>
-    <div class="site-header">
-      <a class="site-logo" href="index.html">ShopProject</a>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
+      <nav class="site-nav">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-          <li><a href="index.html#advantages">Преимущества</a></li>
-          <li><a href="index.html#popular">Популярные товары</a></li>
-          <li><a href="index.html#contacts">Обратная связь</a></li>
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link site-nav__link--active">Каталог</a></li>
+          <li><a href="product.html" class="site-nav__link">Товары</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a href="index.html">Главная</a>
-      <span>Каталог</span>
-    </nav>
-
     <section class="section">
-      <h1>Каталог товаров</h1>
-      <p>
-        На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены фильтры, сортировка и более
-        подробные карточки.
-      </p>
+      <h1>Каталог спортивных товаров</h1>
+      <p>Выбирай экипировку и инвентарь для своих тренировок.</p>
+
+      <div class="catalog-layout">
+        <aside class="catalog-filters">
+          <h2>Категории</h2>
+          <ul>
+            <li><a href="#shoes">Обувь</a></li>
+            <li><a href="#equipment">Инвентарь</a></li>
+            <li><a href="#clothes">Одежда</a></li>
+          </ul>
+        </aside>
+
+        <div class="products-grid">
+          <article class="product-card" id="shoes">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Красные беговые кроссовки">
+            <h2 class="product-card__title">Беговые кроссовки</h2>
+            <p class="product-card__description">Лёгкая обувь для бега и повседневных тренировок.</p>
+            <p class="product-card__price">6 990 ₽</p>
+            <a href="product.html" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="equipment">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700" alt="Гантели для тренировок">
+            <h2 class="product-card__title">Набор гантелей</h2>
+            <p class="product-card__description">Инвентарь для силовых занятий дома и в зале.</p>
+            <p class="product-card__price">3 490 ₽</p>
+            <a href="product.html" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="clothes">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700" alt="Спортивная одежда для тренировок">
+            <h2 class="product-card__title">Коврик для фитнеса</h2>
+            <p class="product-card__description">Удобный коврик для йоги, растяжки и фитнеса.</p>
+            <p class="product-card__price">1 590 ₽</p>
+            <a href="product.html" class="product-card__button">Подробнее</a>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="catalog-layout">
-  <aside class="catalog-filters">
-    <h2>Фильтры</h2>
-
-    <form class="filters-form" action="#" method="get">
-      <fieldset>
-        <legend>Категория</legend>
-
-        <label>
-          <input type="checkbox" name="category" value="all">
-          Все товары
-        </label>
-
-        <label>
-          <input type="checkbox" name="category" value="popular">
-          Популярные
-        </label>
-
-        <label>
-          <input type="checkbox" name="category" value="new">
-          Новинки
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Цена</legend>
-
-        <label for="price-from">От</label>
-        <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-        <label for="price-to">До</label>
-        <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-      </fieldset>
-
-      <button class="button" type="submit">Применить</button>
-    </form>
-  </aside>
-
-  <section class="catalog-products">
-    <h2>Список товаров</h2>
-
-    ч
-
-      <article class="product-card">
-        <h3>Товар 2</h3>
-        <p>Краткое описание учебного товара.</p>
-        <p>Цена: 1500 руб.</p>
-        <a class="button" href="index.html#popular">Подробнее</a>
-      </article>
-
-      <article class="product-card">
-        <h3>Товар 3</h3>
-        <p>Краткое описание учебного товара.</p>
-        <p>Цена: 2000 руб.</p>
-        <a class="button" href="index.html#popular">Подробнее</a>
-      </article>
-    </div>
-  </section>
-</section>
-
-    
   </main>
 
   <footer>
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    <p><strong>SPORTZONE</strong> — магазин спортивных товаров</p>
+    <p>© 2026 SPORTZONE. Все права защищены.</p>
+    <p><a href="contacts.html">Связаться с нами</a></p>
   </footer>
+
 </body>
 </html>
