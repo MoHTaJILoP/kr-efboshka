@@ -51,7 +51,14 @@
 
       <div class="products-grid">
         <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Красные спортивные кроссовки">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" srcset="
+            https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400 400w,
+            https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700 700w,
+            https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000 1000w
+            "
+            sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+            alt="Красные спортивные кроссовки"
+            loading="lazy">
           <h3 class="product-card__title">Беговые кроссовки</h3>
           <p class="product-card__description">Лёгкая и удобная обувь для ежедневных пробежек.</p>
           <p class="product-card__price">6 990 ₽</p>
@@ -59,7 +66,14 @@
         </article>
 
         <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700" alt="Гантели для силовых тренировок">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400"srcset="
+              https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400 400w,
+              https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700 700w,
+              https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1000 1000w
+              "
+              sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+              alt="Гантели для силовых тренировок"
+              loading="lazy">
           <h3 class="product-card__title">Набор гантелей</h3>
           <p class="product-card__description">Практичный инвентарь для домашних тренировок.</p>
           <p class="product-card__price">3 490 ₽</p>
@@ -67,11 +81,25 @@
         </article>
 
         <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700" alt="Спортивный коврик для занятий">
-          <h3 class="product-card__title">Коврик для фитнеса</h3>
-          <p class="product-card__description">Комфортная поверхность для йоги и фитнеса.</p>
-          <p class="product-card__price">1 590 ₽</p>
-          <a href="product.html" class="product-card__button">Подробнее</a>
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500"
+          >
+          <source
+            media="(min-width: 601px)"
+            srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900"
+          >
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700"
+            alt="Коврик для фитнеса"
+            loading="lazy"
+          >
+        </picture>
+        <h3 class="product-card__title">Коврик для фитнеса</h3>
+        <p class="product-card__description">Комфортная поверхность для йоги и фитнеса.</p>
+        <p class="product-card__price">1 590 ₽</p>
+        <a href="product.html" class="product-card__button">Подробнее</a>
         </article>
       </div>
 

@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Подробная информация о спортивных товарах SPORTZONE.">
-  <title>Товар — SPORTZONE</title>
+  <meta name="description" content="Беговые кроссовки SPORTZONE — описание и характеристики товара.">
+  <title>Беговые кроссовки — SPORTZONE</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -13,13 +12,13 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
-      <nav class="site-nav">
+      <a href="index.html" class="site-header__logo">SPORTZONE</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a href="index.html" class="site-nav__link">Главная</a></li>
           <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="product.html" class="site-nav__link site-nav__link--active">Товары</a></li>
-          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказать</a></li>
           <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
         </ul>
       </nav>
@@ -28,58 +27,77 @@
 
   <main>
     <section class="section">
-      <p><a href="catalog.html">← Вернуться в каталог</a></p>
-      <h1>Беговые кроссовки SPORTZONE</h1>
+      <div class="container">
+        <h1>Беговые кроссовки</h1>
 
-      <div class="product-details">
-        <div>
-          <img
-            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
-            alt="Красные беговые кроссовки"
-            class="product-details__image"
-          >
-        </div>
+        <div class="product-details">
+          <div class="product-details__image">
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+              >
+              <source
+                media="(min-width: 601px)"
+                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+              >
+              <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
+                srcset="
+                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400 400w,
+                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800 800w,
+                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200 1200w
+                "
+                sizes="(max-width: 600px) 100vw, 50vw"
+                alt="Красные беговые кроссовки"
+              >
+            </picture>
+          </div>
 
-        <div class="product-details__info">
-          <p class="product-card__price">6 990 ₽</p>
-          <p>Лёгкие и удобные кроссовки для ежедневных пробежек, занятий в спортивном зале и активного отдыха.</p>
+          <div class="product-details__info">
+            <h2>Спортивные кроссовки</h2>
 
-          <h2>Характеристики</h2>
-          <table class="characteristics-table">
-            <tbody>
-              <tr>
-                <th>Тип</th>
-                <td>Беговые кроссовки</td>
-              </tr>
-              <tr>
-                <th>Материал верха</th>
-                <td>Текстиль и синтетика</td>
-              </tr>
-              <tr>
-                <th>Подошва</th>
-                <td>Износостойкая резина</td>
-              </tr>
-              <tr>
-                <th>Назначение</th>
-                <td>Бег и фитнес</td>
-              </tr>
-              <tr>
-                <th>Цвет</th>
-                <td>Красный</td>
-              </tr>
-            </tbody>
-          </table>
+            <p>
+              Удобные и лёгкие кроссовки для бега, тренировок
+              и повседневного использования.
+            </p>
 
-          <a href="order.html" class="button button--primary">Оформить заказ</a>
+            <p class="product-card__price">6 990 ₽</p>
+
+            <h3>Характеристики товара</h3>
+
+            <table class="characteristics-table">
+              <tbody>
+                <tr>
+                  <th>Тип</th>
+                  <td>Беговые кроссовки</td>
+                </tr>
+                <tr>
+                  <th>Материал</th>
+                  <td>Текстиль и синтетика</td>
+                </tr>
+                <tr>
+                  <th>Цвет</th>
+                  <td>Красный</td>
+                </tr>
+                <tr>
+                  <th>Назначение</th>
+                  <td>Бег и фитнес</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <a href="order.html" class="product-card__button">Заказать товар</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p><strong>SPORTZONE</strong> — магазин спортивных товаров</p>
-    <p>© 2026 SPORTZONE. Все права защищены.</p>
-    <p><a href="contacts.html">Связаться с нами</a></p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 SPORTZONE. Все права защищены.</p>
+    </div>
   </footer>
 
 </body>
