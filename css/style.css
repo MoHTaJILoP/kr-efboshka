@@ -1,6 +1,3 @@
-/* ===============================
-   1. Переменные проекта
-   =============================== */
 
 :root {
   /* Основные цвета проекта */
@@ -139,8 +136,6 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-
-
 .site-nav__link:hover {
   color: var(--color-white);
   background-color: var(--color-primary);
@@ -151,10 +146,6 @@ a:focus-visible {
   background-color: var(--color-primary);
 }
 
-
-/* ===============================
-   4. Компоненты страницы
-   =============================== */
 
 .hero {
   max-width: var(--container-width);
@@ -281,11 +272,6 @@ a:focus-visible {
 }
 
 
-/* ===============================
-   5. Форма и модальное окно
-   =============================== */
-
-
 .order-form__field {
   margin-bottom: var(--space-md);
 }
@@ -341,18 +327,14 @@ a:focus-visible {
 }
 
 
-/*
-  Кнопки формы.
-*/
+
 .form-actions {
   display: flex;
   gap: 12px;
   margin-top: 20px;
 }
 
-/*
-  Сообщение об успешной отправке.
-*/
+
 .success-message {
   max-width: var(--container-width);
   margin: var(--space-lg) auto;
