@@ -7,6 +7,8 @@
   <title>Каталог — SPORTZONE</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/catalog-features.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
@@ -16,18 +18,10 @@
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li>
-            <a href="index.html" class="site-nav__link">Главная</a>
-          </li>
-          <li>
-            <a href="catalog.html" class="site-nav__link site-nav__link--active">Каталог</a>
-          </li>
-          <li>
-            <a href="order.html" class="site-nav__link">Заказать</a>
-          </li>
-          <li>
-            <a href="contacts.html" class="site-nav__link">Контакты</a>
-          </li>
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link site-nav__link--active" aria-current="page">Каталог</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказать</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
         </ul>
       </nav>
     </div>
@@ -37,119 +31,129 @@
     <section class="section">
       <div class="container">
         <h1>Каталог спортивных товаров</h1>
-        <p>
-          Выбирайте качественные товары для тренировок,
-          фитнеса и активного образа жизни.
-        </p>
+        <p>Выбирайте качественные товары для тренировок, фитнеса и активного образа жизни.</p>
       </div>
     </section>
 
     <section class="catalog-layout">
       <aside class="catalog-filters">
-        <h2>Категории</h2>
+        <h2>Фильтры</h2>
 
-        <ul>
-          <li><a href="#shoes">Обувь</a></li>
-          <li><a href="#equipment">Спортивный инвентарь</a></li>
-          <li><a href="#clothes">Товары для фитнеса</a></li>
-        </ul>
+        <div class="catalog-control">
+          <label for="catalog-search">Поиск товаров</label>
+          <input type="search" id="catalog-search" placeholder="Например, кроссовки">
+        </div>
+
+        <div class="catalog-control">
+          <label for="catalog-category">Категория</label>
+          <select id="catalog-category">
+            <option value="all">Все категории</option>
+            <option value="shoes">Обувь</option>
+            <option value="equipment">Спортивный инвентарь</option>
+            <option value="fitness">Товары для фитнеса</option>
+          </select>
+        </div>
+
+        <div class="catalog-control">
+          <label for="catalog-sort">Сортировка по цене</label>
+          <select id="catalog-sort">
+            <option value="default">По умолчанию</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+        </div>
+
+        <button type="button" class="catalog-favorites-toggle" id="favorites-toggle" aria-pressed="false">
+          Только избранное (<span id="favorites-count">0</span>)
+        </button>
+
+        <button type="button" class="catalog-reset" id="catalog-reset">
+          Сбросить фильтры
+        </button>
       </aside>
 
       <section class="catalog-products">
         <h2>Все товары</h2>
 
+        <p class="catalog-results" id="catalog-results" aria-live="polite"></p>
+
         <div class="products-grid">
 
-          <article class="product-card" id="shoes">
+          <article class="product-card" id="shoes" data-name="Беговые кроссовки" data-category="shoes" data-price="6990">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
             <picture>
-              <source
-                media="(max-width: 600px)"
-                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-              >
-              <source
-                media="(min-width: 601px)"
-                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
-              >
-              <img
-                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
-                srcset="
-                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400 400w,
-                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700 700w,
-                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000 1000w
-                "
-                sizes="(max-width: 600px) 100vw, 50vw"
-                alt="Красные беговые кроссовки"
-                loading="lazy"
-              >
+              <source media="(max-width: 600px)" srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+              <source media="(min-width: 601px)" srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400 400w, https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700 700w, https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000 1000w" sizes="(max-width: 600px) 100vw, 50vw" alt="Красные беговые кроссовки" loading="lazy">
             </picture>
-
             <h3 class="product-card__title">Беговые кроссовки</h3>
-            <p class="product-card__description">
-              Лёгкая обувь для бега и повседневных тренировок.
-            </p>
+            <p class="product-card__description">Лёгкая обувь для бега и повседневных тренировок.</p>
             <p class="product-card__price">6 990 ₽</p>
             <a href="product.html" class="product-card__button">Подробнее</a>
           </article>
 
-          <article class="product-card" id="equipment">
+          <article class="product-card" id="equipment" data-name="Набор гантелей" data-category="equipment" data-price="3490">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
             <picture>
-              <source
-                media="(max-width: 600px)"
-                srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500"
-              >
-              <source
-                media="(min-width: 601px)"
-                srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900"
-              >
-              <img
-                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700"
-                srcset="
-                  https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400 400w,
-                  https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700 700w,
-                  https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1000 1000w
-                "
-                sizes="(max-width: 600px) 100vw, 50vw"
-                alt="Гантели для тренировок"
-                loading="lazy"
-              >
+              <source media="(max-width: 600px)" srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500">
+              <source media="(min-width: 601px)" srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900">
+              <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700" srcset="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400 400w, https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700 700w, https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1000 1000w" sizes="(max-width: 600px) 100vw, 50vw" alt="Гантели для тренировок" loading="lazy">
             </picture>
-
             <h3 class="product-card__title">Набор гантелей</h3>
-            <p class="product-card__description">
-              Инвентарь для силовых занятий дома и в зале.
-            </p>
+            <p class="product-card__description">Инвентарь для силовых занятий дома и в зале.</p>
             <p class="product-card__price">3 490 ₽</p>
             <a href="product.html" class="product-card__button">Подробнее</a>
           </article>
 
-          <article class="product-card" id="clothes">
+          <article class="product-card" id="clothes" data-name="Коврик для фитнеса" data-category="fitness" data-price="1590">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
             <picture>
-              <source
-                media="(max-width: 600px)"
-                srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500"
-              >
-              <source
-                media="(min-width: 601px)"
-                srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900"
-              >
-              <img
-                src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700"
-                srcset="
-                  https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400 400w,
-                  https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700 700w,
-                  https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000 1000w
-                "
-                sizes="(max-width: 600px) 100vw, 50vw"
-                alt="Коврик для фитнеса"
-                loading="lazy"
-              >
+              <source media="(max-width: 600px)" srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500">
+              <source media="(min-width: 601px)" srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700" srcset="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400 400w, https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700 700w, https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000 1000w" sizes="(max-width: 600px) 100vw, 50vw" alt="Коврик для фитнеса" loading="lazy">
             </picture>
-
             <h3 class="product-card__title">Коврик для фитнеса</h3>
-            <p class="product-card__description">
-              Удобный коврик для йоги, растяжки и фитнеса.
-            </p>
+            <p class="product-card__description">Удобный коврик для йоги, растяжки и фитнеса.</p>
             <p class="product-card__price">1 590 ₽</p>
+            <a href="product.html" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="backpack" data-name="Спортивный рюкзак" data-category="equipment" data-price="2490">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture>
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700" alt="Спортивный рюкзак" loading="lazy">
+            </picture>
+            <h3 class="product-card__title">Спортивный рюкзак</h3>
+            <p class="product-card__description">Вместительный рюкзак для спортивной формы и аксессуаров.</p>
+            <p class="product-card__price">2 490 ₽</p>
+            <a href="product.html" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="fitball" data-name="Фитбол" data-category="fitness" data-price="1990">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture>
+              <img
+              src="https://i5.walmartimages.com/seo/Premium-Fitness-Ball-Strap-Stability-Core-Strength-Balance-Trainer-Home-Gym-Physical-Therapy-Anti-Burst-Non-Slip-Exercise-Ball-65cm_af1aae89-0e4b-4571-9ef5-f5d459aedc83.58237393dde73d3686136eae5f6843cb.jpeg?odnBg=FFFFFF&odnHeight=573&odnWidth=573"
+              alt="Синий гимнастический фитбол"
+              loading="lazy">
+            </picture>
+            <h3 class="product-card__title">Фитбол</h3>
+            <p class="product-card__description">Мяч для фитнеса, растяжки и укрепления мышц.</p>
+            <p class="product-card__price">1 990 ₽</p>
+            <a href="product.html" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="jump-rope" data-name="Скакалка" data-category="equipment" data-price="790">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture>
+              <img
+              src="https://static.ananas.rs/assets/categories/sport_i_rekreacija/sprave_za_vezbanje/ostali_rekviziti.jpg"
+              lt="Синяя спортивная скакалка с ручками"
+              loading="lazy">
+            </picture>
+            <h3 class="product-card__title">Скакалка</h3>
+            <p class="product-card__description">Компактный инвентарь для кардиотренировок.</p>
+            <p class="product-card__price">790 ₽</p>
             <a href="product.html" class="product-card__button">Подробнее</a>
           </article>
 
