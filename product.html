@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Беговые кроссовки SPORTZONE — описание и характеристики товара.">
-  <title>Беговые кроссовки — SPORTZONE</title>
+  <meta name="description" content="Описание и характеристики спортивного товара SPORTZONE.">
+  <title>Товар — SPORTZONE</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/product.js" defer></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="site-header__inner">
       <a href="index.html" class="site-header__logo">SPORTZONE</a>
-
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a href="index.html" class="site-nav__link">Главная</a></li>
@@ -28,65 +28,20 @@
   <main>
     <section class="section">
       <div class="container">
-        <h1>Беговые кроссовки</h1>
-
+        <p><a href="catalog.html">← Вернуться в каталог</a></p>
+        <h1 id="product-name">Товар</h1>
         <div class="product-details">
           <div class="product-details__image">
-            <picture>
-              <source
-                media="(max-width: 600px)"
-                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-              >
-              <source
-                media="(min-width: 601px)"
-                srcset="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
-              >
-              <img
-                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
-                srcset="
-                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400 400w,
-                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800 800w,
-                  https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200 1200w
-                "
-                sizes="(max-width: 600px) 100vw, 50vw"
-                alt="Красные беговые кроссовки"
-              >
-            </picture>
+            <img id="product-image" src="" alt="">
           </div>
-
           <div class="product-details__info">
-            <h2>Спортивные кроссовки</h2>
-
-            <p>
-              Удобные и лёгкие кроссовки для бега, тренировок
-              и повседневного использования.
-            </p>
-
-            <p class="product-card__price">6 990 ₽</p>
-
+            <h2 id="product-subtitle">Описание товара</h2>
+            <p id="product-description"></p>
+            <p class="product-card__price" id="product-price"></p>
             <h3>Характеристики товара</h3>
-
             <table class="characteristics-table">
-              <tbody>
-                <tr>
-                  <th>Тип</th>
-                  <td>Беговые кроссовки</td>
-                </tr>
-                <tr>
-                  <th>Материал</th>
-                  <td>Текстиль и синтетика</td>
-                </tr>
-                <tr>
-                  <th>Цвет</th>
-                  <td>Красный</td>
-                </tr>
-                <tr>
-                  <th>Назначение</th>
-                  <td>Бег и фитнес</td>
-                </tr>
-              </tbody>
+              <tbody id="product-characteristics"></tbody>
             </table>
-
             <a href="order.html" class="product-card__button">Заказать товар</a>
           </div>
         </div>
