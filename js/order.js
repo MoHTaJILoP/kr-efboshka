@@ -50,7 +50,7 @@
 
       if (isSelected) {
         const normalized = Math.min(99, Math.max(1, Number(quantity.value) || 1));
-        quantity.value = normalized;
+        if (document.activeElement !== quantity) quantity.value = normalized;
       }
     });
 
