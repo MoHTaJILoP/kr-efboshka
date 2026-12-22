@@ -1706,3 +1706,30 @@ textarea:focus-visible {
     height: 100% !important;
   }
 }
+
+
+/* Отдельная заметная вкладка отзывов в шапке */
+.header-summary .header-reviews-tab {
+  border-color: rgba(199, 255, 0, .55);
+  background: rgba(199, 255, 0, .09);
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.header-summary .header-reviews-tab:hover {
+  background: rgba(199, 255, 0, .18);
+  border-color: var(--lime);
+}
+
+.header-summary .header-reviews-tab strong {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #111613;
+  font-size: 11px;
+}
