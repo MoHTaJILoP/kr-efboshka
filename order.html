@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/cart.css">
   <script src="js/cart.js" defer></script>
   <script src="js/order.js" defer></script>
-  <link rel="stylesheet" href="css/store-features.css">
+  <link rel="stylesheet" href="css/store-features.css">\n  <link rel="stylesheet" href="css/catalog-sales.css">
 </head>
 <body class="order-page">
   <header class="site-header">
@@ -49,7 +49,7 @@
         <button type="submit" class="checkout-button checkout-button--submit">Оформить заказ</button>
       </form>
     </section>
-    <aside class="checkout-summary"><h2>Ваш заказ</h2><div class="checkout-summary__line"><span>Товары</span><strong id="cart-subtotal">0 ₽</strong></div><div class="checkout-summary__line"><span>Доставка</span><strong id="cart-delivery">Бесплатно</strong></div><div class="checkout-summary__total"><span>Итого</span><strong id="cart-total">0 ₽</strong></div><p>Стоимость доставки зависит от выбранного способа получения.</p><div class="checkout-summary__secure">✓ Вы можете изменить количество или удалить товар до оформления.</div></aside>
+    <aside class="checkout-summary"><h2>Ваш заказ</h2><div class="order-promo"><label for="order-promo-code">Промокод</label><div class="order-promo__controls"><input id="order-promo-code" type="text" placeholder="Введите код" maxlength="20" autocomplete="off"><button type="button" id="order-promo-apply">Применить</button></div><p id="order-promo-message" role="status">SPORT10, START15 или FIT500</p></div><div class="checkout-summary__line"><span>Товары</span><strong id="cart-subtotal">0 ₽</strong></div><div class="checkout-summary__line" id="cart-discount-row" hidden><span>Скидка</span><strong id="cart-discount">−0 ₽</strong></div><div class="checkout-summary__line"><span>Доставка</span><strong id="cart-delivery">Бесплатно</strong></div><div class="checkout-summary__total"><span>Итого</span><strong id="cart-total">0 ₽</strong></div><p>Стоимость доставки зависит от выбранного способа получения.</p><div class="checkout-summary__secure">✓ Вы можете изменить количество или удалить товар до оформления.</div></aside>
   </div>
   <section class="checkout-success" id="checkout-success" hidden></section>
 </div></main>
