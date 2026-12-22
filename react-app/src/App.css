@@ -1619,3 +1619,12 @@ textarea:focus-visible {
     width: 100%;
   }
 }
+
+
+.review-stars {
+  margin-top: 9px;
+  color: var(--lime);
+  font-size: 15px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
