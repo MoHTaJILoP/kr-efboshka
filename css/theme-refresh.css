@@ -38,3 +38,27 @@ body{background:#f2f5f7!important;color:#17283f!important}h1,h2,h3,h4{color:#142
 .footer-bottom__links a:hover{color:#55d5c4!important}
 @media(max-width:900px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.footer-benefits{gap:15px}.footer-benefit{align-items:flex-start}}
 @media(max-width:600px){.site-footer{margin-top:54px!important}.footer-benefits{width:calc(100% - 40px);grid-template-columns:1fr;gap:20px;padding:25px 0}.footer-benefit{align-items:center}.footer-main{width:calc(100% - 40px);grid-template-columns:1fr;gap:30px;padding:34px 0}.footer-bottom{gap:13px}.footer-bottom__links{gap:16px}}
+
+
+/* Consistent light navy / turquoise styling for contacts and checkout */
+.contacts-page main,.order-page main{color:#17283f}
+.contacts-page .section,.order-page .section{padding-top:46px;padding-bottom:54px}
+.contacts-page main h1,.order-page main h1{margin-bottom:14px;color:#14263d!important}
+.contacts-page main .section>p,.order-page main .section>.container>p{color:#617185!important;font-size:17px}
+.contacts-page .contacts-layout{gap:24px;margin-top:32px}
+.contacts-page .contacts-info{padding:30px!important;border:1px solid #dce4eb!important;border-radius:18px!important;background:#fff!important;box-shadow:0 12px 32px rgba(20,38,61,.07)!important}
+.contacts-page .contacts-info h2{margin-bottom:20px;color:#14263d!important;font-size:22px}
+.contacts-page .contacts-info p{padding:11px 0;margin:0;border-bottom:1px solid #edf1f4;color:#52657a!important;line-height:1.65}
+.contacts-page .contacts-info p:last-of-type{border-bottom:0}
+.contacts-page .contacts-info strong{color:#14263d!important}
+.contacts-page .contacts-info .button{margin-top:20px}
+.order-page .container{max-width:900px}
+.order-page .order-form{width:100%;max-width:780px;margin:32px auto 0;padding:clamp(22px,4vw,38px)!important;display:grid;gap:18px;border:1px solid #dce4eb!important;border-radius:20px!important;background:#fff!important;box-shadow:0 14px 36px rgba(20,38,61,.08)!important}
+.order-page .form-group{display:grid;gap:8px;margin:0}
+.order-page .form-group label{color:#14263d!important;font-size:14px;font-weight:800}
+.order-page .form-group input,.order-page .form-group select,.order-page .form-group textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd6df!important;border-radius:10px!important;background:#f8fafb!important;color:#17283f!important;-webkit-text-fill-color:#17283f!important;box-shadow:none}
+.order-page .form-group input::placeholder,.order-page .form-group textarea::placeholder{color:#8998a8!important;-webkit-text-fill-color:#8998a8!important}
+.order-page .form-group input:focus,.order-page .form-group select:focus,.order-page .form-group textarea:focus{border-color:#18a999!important;outline:3px solid rgba(24,169,153,.13)!important}
+.order-page .order-form button{width:100%;margin-top:4px}
+.contacts-page .site-header__logo span,.order-page .site-header__logo span{color:#55d5c4!important}
+@media(max-width:640px){.contacts-page .section,.order-page .section{padding-top:28px;padding-bottom:34px}.contacts-page .contacts-info{padding:22px!important}.order-page .order-form{padding:20px!important}}
