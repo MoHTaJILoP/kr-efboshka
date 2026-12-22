@@ -202,6 +202,71 @@ function ProductReviews({ reviews, onAddReview }) {
   );
 }
 
+function ReviewsHub({ products, reviews, onAddReview }) {
+  const [productId, setProductId] = useState(String(products[0]?.id ?? ""));
+  const [name, setName] = useState("");
+  const [reviewText, setReviewText] = useState("");
+  const [message, setMessage] = useState("");
+
+  const allReviews = products.flatMap((product) =>
+    (reviews[product.id] || []).map((review) => ({ ...review, productName: product.name, productId: product.id }))
+  ).sort((a, b) => (b.id || 0) - (a.id || 0));
+
+  const submitReview = (event) => {
+    event.preventDefault();
+    const cleanName = name.trim();
+    const cleanText = reviewText.trim();
+    if (cleanName.length < 2 || cleanText.length < 5 || !productId) {
+      setMessage("Заполните все поля. Отзыв должен содержать не менее 5 символов.");
+      return;
+    }
+    onAddReview(Number(productId), {
+      name: cleanName,
+      text: cleanText,
+      date: new Date().toLocaleDateString("ru-RU")
+    });
+    setName("");
+    setReviewText("");
+    setMessage("Спасибо! Ваш отзыв опубликован.");
+  };
+
+  return (
+    <section className="reviews-hub" id="reviews">
+      <div className="section-heading">
+        <div><span className="section-kicker">МНЕНИЕ ПОКУПАТЕЛЕЙ</span><h2>Отзывы</h2></div>
+        <span className="products-count">{allReviews.length} отзывов</span>
+      </div>
+      <div className="reviews-hub-layout">
+        <form className="review-form reviews-hub-form" onSubmit={submitReview}>
+          <h3>Оставить отзыв</h3>
+          <label>Товар
+            <select value={productId} onChange={(event) => setProductId(event.target.value)} required>
+              {products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}
+            </select>
+          </label>
+          <label>Ваше имя
+            <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Как к вам обращаться" minLength={2} maxLength={50} required />
+          </label>
+          <label>Ваш отзыв
+            <textarea value={reviewText} onChange={(event) => setReviewText(event.target.value)} placeholder="Расскажите о товаре..." rows={5} minLength={5} maxLength={600} required />
+          </label>
+          {message && <p className="review-form-message" role="status">{message}</p>}
+          <button type="submit" className="primary-button">Опубликовать отзыв</button>
+        </form>
+        <div className="reviews-hub-list">
+          {allReviews.length ? allReviews.map((review, index) => (
+            <article className="review-item review-hub-item" key={review.id || `${review.productId}-${review.date}-${index}`}>
+              <div className="review-meta"><strong>{review.name}</strong><time>{review.date}</time></div>
+              <span className="review-product-name">{review.productName}</span>
+              <p>{review.text}</p>
+            </article>
+          )) : <div className="empty-state"><strong>Пока нет отзывов</strong><p>Оставьте первый отзыв о товаре SPORTZONE.</p></div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   const [cart, setCart] = useState(() => readStorage(CART_KEY, [], readCart));
   const [favorites, setFavorites] = useState(() => readStorage(FAVORITES_KEY, [], readIds));
@@ -422,6 +487,7 @@ function App() {
         <nav className="header-summary" aria-label="Сводка магазина">
           <a href="#cart">Корзина <strong>{totalQuantity}</strong></a>
           <a href="#favorites">Избранное <strong>{favorites.length}</strong></a>
+          <a href="#reviews">Отзывы <strong>{Object.values(reviews).reduce((sum, list) => sum + list.length, 0)}</strong></a>
         </nav>
       </header>
 
@@ -451,6 +517,8 @@ function App() {
           </div>
           {filteredProducts.length ? <div className="react-products">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} rating={getRating(product.id)} onRate={rateProduct} reviewCount={getReviews(product.id).length} />)}</div> : <div className="empty-state"><strong>Ничего не найдено</strong><p>Измените поисковый запрос или сбросьте фильтры.</p><button type="button" className="secondary-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
         </section>
+
+        <ReviewsHub products={products} reviews={reviews} onAddReview={addReview} />
 
         <section className="favorites-section" id="favorites">
           <div className="section-heading"><div><span className="section-kicker">СОХРАНЁННОЕ</span><h2>Избранное</h2></div><span className="products-count">{favoriteProducts.length} товаров</span></div>
