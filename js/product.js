@@ -57,6 +57,9 @@ const products = {
   "bottle": { name: "Бутылка для воды", subtitle: "Бутылка для воды на каждый день", description: "Практичная бутылка для спортзала, прогулок и поездок", price: 690, image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900", alt: "Бутылка для воды", characteristics: [["Тип","Бутылка для воды"],["Объём","750 мл"],["Материал","Пластик"],["Назначение","Спорт"]] },
   "resistance-band": { name: "Набор фитнес-резинок", subtitle: "Компактный набор для тренировок", description: "Резинки помогают разнообразить упражнения и подходят для разных уровней подготовки", price: 990, image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=900", alt: "Фитнес-резинки", characteristics: [["Тип","Набор лент"],["Количество","3 штуки"],["Материал","Эластичный материал"],["Назначение","Фитнес"]] },
   "basketball": { name: "Баскетбольный мяч", subtitle: "Для игры и тренировок", description: "Баскетбольный мяч подходит для любительских игр и отработки навыков", price: 2290, image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=900", alt: "Баскетбольный мяч", characteristics: [["Тип","Баскетбольный мяч"],["Размер","7"],["Материал","Композитная резина"],["Назначение","Баскетбол"]] },
+  "running-shoes": {name:"Кроссовки для бега Pro",subtitle:"Амортизирующая обувь для пробежек",description:"Беговые кроссовки с комфортной посадкой и амортизирующей подошвой.",price:7490,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=1000",alt:"Чёрные беговые кроссовки",characteristics:[["Тип","Беговые кроссовки"],["Материал","Текстиль и синтетика"],["Цвет","Чёрный"],["Назначение","Бег"]]},
+  "basketball-shoes": {name:"Баскетбольные кроссовки",subtitle:"Обувь для игры на площадке",description:"Высокая фиксация стопы и устойчивость при резких движениях.",price:8990,image:"https://images.unsplash.com/photo-1519861531473-9200262188bf?w=1000",alt:"Баскетбольные кроссовки",characteristics:[["Тип","Баскетбольные кроссовки"],["Материал","Синтетика"],["Цвет","Разноцветный"],["Назначение","Баскетбол"]]},
+  "casual-sneakers": {name:"Повседневные кроссовки",subtitle:"Универсальная обувь на каждый день",description:"Комфортные кроссовки для прогулок, учёбы и повседневной активности.",price:5990,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=1000",alt:"Повседневные кроссовки",characteristics:[["Тип","Повседневные кроссовки"],["Материал","Текстиль"],["Цвет","Белый"],["Назначение","Город"]]},
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -74,6 +77,16 @@ document.getElementById("product-name").textContent = product.name;
 document.getElementById("product-subtitle").textContent = product.subtitle;
 document.getElementById("product-description").textContent = product.description;
 document.getElementById("product-price").textContent = formatPrice(product.price);
+const isShoes = ["shoes","running-shoes","basketball-shoes","casual-sneakers"].includes(productId);
+let selectedSize = "40";
+if (isShoes) {
+  const sizeBox = document.createElement("label");
+  sizeBox.className = "shoe-size-picker";
+  sizeBox.innerHTML = 'Размер обуви <select id="shoe-size" required>' + Array.from({length:9},(_,i)=>'<option value="'+(37+i)+'"'+(37+i===40?' selected':'')+'>'+(37+i)+'</option>').join("") + '</select>';
+  document.getElementById("product-price").insertAdjacentElement("afterend",sizeBox);
+  document.getElementById("shoe-size").addEventListener("change",e=>selectedSize=e.target.value);
+}
+try { const viewed=JSON.parse(localStorage.getItem("sportzone-recently-viewed")||"[]"); localStorage.setItem("sportzone-recently-viewed",JSON.stringify([productId,...viewed.filter(id=>id!==productId)].slice(0,8))); } catch {}
 
 const image = document.getElementById("product-image");
 image.src = product.image;
@@ -94,6 +107,7 @@ const addButton = document.getElementById("add-product-to-cart");
 if (addButton) {
   addButton.addEventListener("click", () => {
     window.SportzoneCart?.add(productId);
+    if (isShoes) { try { const sizes=JSON.parse(localStorage.getItem("sportzone-cart-sizes")||"{}"); sizes[productId]=selectedSize; localStorage.setItem("sportzone-cart-sizes",JSON.stringify(sizes)); } catch {} }
     addButton.textContent = "Добавлено в корзину ✓";
     addButton.classList.add("is-added");
   });
