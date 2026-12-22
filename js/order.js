@@ -81,7 +81,16 @@
 
     checkbox.addEventListener("change", renderOrder);
     quantity.addEventListener("input", renderOrder);
-    quantity.addEventListener("change", renderOrder);
+    quantity.addEventListener("change", () => {
+      quantity.value = Math.min(99, Math.max(1, Number(quantity.value) || 1));
+      renderOrder();
+    });
+    quantity.addEventListener("blur", () => {
+      if (checkbox.checked) {
+        quantity.value = Math.min(99, Math.max(1, Number(quantity.value) || 1));
+        renderOrder();
+      }
+    });
   });
 
   const requestedProduct = new URLSearchParams(window.location.search).get("product");
