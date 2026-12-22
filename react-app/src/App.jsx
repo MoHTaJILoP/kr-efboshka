@@ -713,7 +713,7 @@ function App() {
             {promoMessage && <p className={`promo-message ${appliedPromo && promoEligible ? "promo-success" : ""}`} role="status">{promoMessage}</p>}
           </div>
           {discount > 0 && <div className="discount-row"><span>Скидка ({appliedPromo})</span><strong>−{formatPrice(discount)}</strong></div>}
-          <div className="cart-total"><span>Итого к оплате</span><strong>{formatPrice(finalPrice)}</strong></div>
+          <div className="cart-price-breakdown"><div><span>Товары ({totalQuantity} шт.)</span><strong>{formatPrice(totalPrice)}</strong></div>{discount > 0 && <div className="discount-row"><span>Скидка по промокоду {appliedPromo}</span><strong>−{formatPrice(discount)}</strong></div>}<div className="cart-total"><span>Итого к оплате</span><strong>{formatPrice(finalPrice)}</strong></div></div>
           <button type="button" className="cart-clear" onClick={clearCart} disabled={!cart.length}>Очистить корзину</button>
         </section>
 
