@@ -267,6 +267,47 @@ function ReviewsHub({ products, reviews, onAddReview }) {
   );
 }
 
+function ShoeSizeCalculator() {
+  const [footLength, setFootLength] = useState("25");
+
+  const length = Number(footLength);
+  const isValid = footLength.trim() !== "" && Number.isFinite(length) && length >= 18 && length <= 33;
+  const euSize = isValid ? Math.round((length + 1.5) * 1.5) : null;
+
+  return (
+    <section className="size-calculator" aria-label="Калькулятор размера обуви">
+      <div className="size-calculator-copy">
+        <span className="section-kicker">ПОДБОР ОБУВИ</span>
+        <h3>Не знаете свой размер?</h3>
+        <p>Измерьте стопу от пятки до кончика самого длинного пальца и укажите длину в сантиметрах.</p>
+      </div>
+      <div className="size-calculator-controls">
+        <label htmlFor="foot-length">Длина стопы, см</label>
+        <input
+          id="foot-length"
+          type="number"
+          min="18"
+          max="33"
+          step="0.1"
+          inputMode="decimal"
+          placeholder="Например, 25"
+          value={footLength}
+          onChange={(event) => setFootLength(event.target.value)}
+        />
+        {isValid ? (
+          <div className="size-result" aria-live="polite">
+            <span>Ваш ориентировочный размер</span>
+            <strong>EU {euSize}</strong>
+          </div>
+        ) : (
+          <p className="size-error" role="status">Введите длину стопы от 18 до 33 см.</p>
+        )}
+      </div>
+      <p className="size-calculator-note">Результат ориентировочный: размерная сетка может отличаться в зависимости от производителя и модели обуви.</p>
+    </section>
+  );
+}
+
 function App() {
   const [cart, setCart] = useState(() => readStorage(CART_KEY, [], readCart));
   const [favorites, setFavorites] = useState(() => readStorage(FAVORITES_KEY, [], readIds));
@@ -511,6 +552,7 @@ function App() {
             <label><span className="sr-only">Категория</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
             <label><span className="sr-only">Сортировка</span><select value={sorting} onChange={(event) => setSorting(event.target.value)}><option value="default">Сначала популярные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name-asc">По названию: А—Я</option><option value="name-desc">По названию: Я—А</option></select></label>
           </div>
+          <ShoeSizeCalculator />
           <div className="catalog-extra-controls">
             <label className="favorites-filter"><input type="checkbox" checked={favoritesOnly} onChange={(event) => setFavoritesOnly(event.target.checked)} /> Только избранное</label>
             <button type="button" className="text-button" onClick={resetFilters}>Сбросить фильтры</button>
