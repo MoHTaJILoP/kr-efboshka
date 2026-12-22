@@ -13,6 +13,7 @@
     document.querySelectorAll(".product-card").forEach(card=>{if(!card.id)return;
       if(!card.querySelector(".compare-toggle")){const b=document.createElement("button");b.type="button";b.className="compare-toggle";b.textContent="Сравнить";b.dataset.compare=card.id;card.append(b);}
     });
+    if(document.querySelector(".catalog-products")){
     const compareKey="sportzone-compare";
     const panel=document.createElement("aside");panel.className="compare-panel";panel.innerHTML='<strong>Сравнение: <span id="compare-count">0</span></strong><button type="button" id="compare-open">Сравнить товары</button><button type="button" id="compare-clear">Очистить</button>';document.body.append(panel);
     const dialog=document.createElement("dialog");dialog.className="compare-dialog";dialog.id="compare-dialog";document.body.append(dialog);
@@ -21,6 +22,8 @@
     document.getElementById("compare-clear").addEventListener("click",()=>{write(compareKey,[]);renderCompare();});
     document.getElementById("compare-open").addEventListener("click",()=>{const ids=read(compareKey,[]);if(!ids.length){dialog.innerHTML="<p>Добавьте товары в сравнение из каталога.</p><button id='compare-close'>Закрыть</button>";}else{const rows=ids.map(id=>{const card=document.getElementById(id);return card?{name:card.dataset.name||card.querySelector("h3")?.textContent,price:card.dataset.price,category:card.dataset.category}:null}).filter(Boolean);dialog.innerHTML='<h2>Сравнение товаров</h2><table><tr><th>Характеристика</th>'+rows.map(x=>'<th>'+x.name+'</th>').join("")+'</tr><tr><td>Цена</td>'+rows.map(x=>'<td>'+Number(x.price).toLocaleString("ru-RU")+' ₽</td>').join("")+'</tr><tr><td>Категория</td>'+rows.map(x=>'<td>'+x.category+'</td>').join("")+'</tr></table><button id="compare-close">Закрыть</button>';}dialog.showModal();document.getElementById("compare-close").onclick=()=>dialog.close();});
     renderCompare();
+    }
+
     const accountForm=document.getElementById("account-form");
     if(accountForm){const profile=read("sportzone-profile",{});["name","phone","email"].forEach(k=>{if(accountForm.elements[k])accountForm.elements[k].value=profile[k]||"";});accountForm.addEventListener("submit",e=>{e.preventDefault();write("sportzone-profile",{name:accountForm.elements.name.value,phone:accountForm.elements.phone.value,email:accountForm.elements.email.value});document.getElementById("account-saved").textContent="Данные профиля сохранены в этом браузере.";});const orders=read("sportzone-orders",[]);document.getElementById("account-orders").innerHTML=orders.length?orders.map(o=>'<article class="account-order"><strong>'+o.number+'</strong><span>'+o.date+'</span><b>'+Number(o.total).toLocaleString("ru-RU")+' ₽</b><p>'+o.items.map(i=>i.name+" × "+i.quantity).join(", ")+'</p></article>').join(""):"<p>Пока нет оформленных заказов.</p>";const viewed=read("sportzone-recently-viewed",[]);const names={"shoes":"Беговые кроссовки","running-shoes":"Кроссовки для бега Pro","basketball-shoes":"Баскетбольные кроссовки","casual-sneakers":"Повседневные кроссовки"};document.getElementById("recent-list").innerHTML=viewed.length?viewed.map(id=>'<a href="product.html?id='+id+'">'+(names[id]||id)+'</a>').join(""):"<p>Вы пока не просматривали товары.</p>";}
     if(document.getElementById("product-name")){
