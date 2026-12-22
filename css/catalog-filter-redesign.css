@@ -1,0 +1,154 @@
+/* Чистый и контрастный дизайн фильтров каталога */
+.catalog-layout {
+  align-items: start;
+  gap: 28px;
+}
+
+.catalog-filters {
+  position: sticky;
+  top: 104px;
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid #dce3ed;
+  border-radius: 20px;
+  background: #f8fafc;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.catalog-filters h2 {
+  margin: 0 0 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e1e7ef;
+  color: #172033 !important;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.catalog-control {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.catalog-control label {
+  display: block;
+  margin: 0;
+  color: #172033 !important;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.catalog-control input,
+.catalog-control select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #c8d2df !important;
+  border-radius: 11px;
+  color: #172033 !important;
+  background: #ffffff !important;
+  -webkit-text-fill-color: #172033;
+  font: inherit;
+  font-size: 14px;
+  box-shadow: 0 2px 5px rgba(23, 32, 51, 0.04);
+  color-scheme: light;
+}
+
+.catalog-control input::placeholder {
+  color: #788598 !important;
+  opacity: 1;
+  -webkit-text-fill-color: #788598;
+}
+
+.catalog-control select option {
+  color: #172033 !important;
+  background: #ffffff !important;
+}
+
+.catalog-control input:focus,
+.catalog-control select:focus {
+  border-color: #a84300 !important;
+  outline: 3px solid rgba(168, 67, 0, 0.14);
+  outline-offset: 1px;
+}
+
+.catalog-favorites-toggle,
+.catalog-reset {
+  width: 100%;
+  min-height: 47px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.catalog-favorites-toggle {
+  border: 1px solid #a84300 !important;
+  color: #ffffff !important;
+  background: #a84300 !important;
+}
+
+.catalog-favorites-toggle:hover {
+  border-color: #843600 !important;
+  background: #843600 !important;
+  transform: translateY(-1px);
+}
+
+.catalog-favorites-toggle[aria-pressed="true"] {
+  border-color: #172033 !important;
+  color: #ffffff !important;
+  background: #172033 !important;
+}
+
+.catalog-reset {
+  border: 1px solid #c8d2df !important;
+  color: #263248 !important;
+  background: #ffffff !important;
+}
+
+.catalog-reset:hover {
+  border-color: #a84300 !important;
+  color: #843600 !important;
+  background: #fff4eb !important;
+}
+
+.catalog-results {
+  margin: 0 0 18px;
+  color: #b8c2ce;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .catalog-filters {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-layout {
+    gap: 18px;
+  }
+
+  .catalog-filters {
+    padding: 19px;
+    gap: 15px;
+  }
+
+  .catalog-filters h2 {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-favorites-toggle,
+  .catalog-reset {
+    transition: none;
+  }
+}
