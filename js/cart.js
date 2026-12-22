@@ -12,6 +12,9 @@
     "resistance-band":{name:"Набор фитнес-резинок",price:990,image:"https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=500",alt:"Фитнес-резинки"},
     basketball:{name:"Баскетбольный мяч",price:2290,image:"https://images.unsplash.com/photo-1519861531473-9200262188bf?w=500",alt:"Баскетбольный мяч"}
   };
+  products["running-shoes"]={name:"Кроссовки для бега Pro",price:7490,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",alt:"Чёрные беговые кроссовки"};
+  products["basketball-shoes"]={name:"Баскетбольные кроссовки",price:8990,image:"https://images.unsplash.com/photo-1519861531473-9200262188bf?w=500",alt:"Баскетбольные кроссовки"};
+  products["casual-sneakers"]={name:"Повседневные кроссовки",price:5990,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500",alt:"Повседневные кроссовки"};
   const read = () => { try { const value=JSON.parse(localStorage.getItem(KEY)||"{}"); return value&&typeof value==="object"?value:{}; } catch { return {}; } };
   const save = cart => { try { localStorage.setItem(KEY,JSON.stringify(cart)); } catch {} updateBadges(); };
   const add = (id, quantity=1) => { if(!products[id]) return; const cart=read(); cart[id]=Math.min(99,Math.max(1,(Number(cart[id])||0)+quantity)); save(cart); };
