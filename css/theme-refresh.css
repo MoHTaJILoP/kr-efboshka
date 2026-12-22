@@ -279,3 +279,5 @@ body{background:#f2f5f7!important;color:#17283f!important}h1,h2,h3,h4{color:#142
 .order-page .order-success[hidden]{display:none}
 @media(max-width:680px){.order-page .order-products-grid,.order-page .order-fields{grid-template-columns:1fr}.order-page .order-fields__full{grid-column:auto}.order-page .order-section-heading{align-items:flex-start;flex-direction:column}.order-page .order-selection-badge{white-space:normal}.order-page .order-form{padding:18px!important;gap:23px}.order-page .order-summary{padding:17px}}
 @media(max-width:420px){.order-page .order-product__main{grid-template-columns:20px minmax(0,1fr)}.order-page .order-product__price{grid-column:2}.order-page .order-product__quantity{justify-content:space-between}.order-page .order-summary__total{align-items:flex-start;flex-direction:column}.order-page .order-summary__total strong{font-size:23px}}
+
+.order-page .container{max-width:1120px}
