@@ -1,16 +1,57 @@
-# React + Vite
+# SPORTZONE — React-приложение
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React-версия интернет-магазина спортивных товаров. Приложение создано на React 19 с использованием Vite.
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Корзина** — добавление товаров, изменение количества, удаление отдельных позиций, очистка корзины и автоматический расчёт общей суммы.
+2. **Избранное** — добавление и удаление понравившихся товаров, отдельный список избранного.
+3. **Поиск** — поиск по названию, категории и описанию без учёта регистра.
+4. **Фильтрация** — выбор категории и возможность показывать только избранные товары.
+5. **Сортировка** — по цене (по возрастанию и убыванию) и по названию (А—Я и Я—А).
+6. **Карточка товара** — просмотр изображения, описания, характеристик и цены в модальном окне.
+7. **Оформление заказа** — проверка обязательных полей, подтверждение демонстрационного заказа и очистка корзины.
+8. **LocalStorage** — сохранение корзины, избранного и истории просмотров после перезагрузки страницы.
+9. **История просмотров** — быстрый переход к шести последним просмотренным товарам.
 
-## React Compiler
+## Дополнительные улучшения
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Совместная работа поиска, фильтрации и сортировки.
+- Сброс всех фильтров одной кнопкой и понятное пустое состояние.
+- Уведомления при добавлении и удалении товаров.
+- Защита сохранённых данных от повреждённого содержимого LocalStorage.
+- Ограничение количества одной позиции в корзине.
+- Закрытие окна товара клавишей Escape и кликом по затемнённому фону.
+- Адаптивная вёрстка для компьютеров, планшетов и смартфонов.
+- Видимые состояния клавиатурного фокуса и поддержка настройки уменьшения анимации.
 
-## Expanding the Oxlint configuration
+## Запуск проекта
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Требуется установленный Node.js.
+
+```bash
+npm install
+npm run dev
+```
+
+Для проверки production-сборки:
+
+```bash
+npm run build
+npm run preview
+```
+
+Проверка правил кода:
+
+```bash
+npm run lint
+```
+
+## Важное замечание
+
+Оформление заказа демонстрационное. Приложение не подключено к серверу, платёжной системе или службе доставки. Данные корзины, избранного и истории просмотров хранятся локально в браузере.
+
+## Автор
+
+ФИО: Кравченков Станислав Дмитриевич  
+Группа: ЭФБО-10-25

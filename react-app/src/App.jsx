@@ -4,501 +4,279 @@ import "./App.css";
 
 const CART_KEY = "sportzone-cart-react";
 const FAVORITES_KEY = "sportzone-favorites-react";
+const RECENT_KEY = "sportzone-recent-react";
+const MAX_QUANTITY = 99;
+const productById = new Map(products.map((product) => [product.id, product]));
 
-function readStorage(key, fallback) {
+function readStorage(key, fallback, validate) {
   try {
     const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : fallback;
+    if (!saved) return fallback;
+    return validate(JSON.parse(saved));
   } catch {
     return fallback;
   }
 }
 
-function formatPrice(price) {
-  return `${price.toLocaleString("ru-RU")} ₽`;
+function readCart(value) {
+  if (!Array.isArray(value)) return [];
+  const quantities = new Map();
+
+  value.forEach((item) => {
+    const id = Number(item?.id);
+    const quantity = Number(item?.quantity);
+    if (productById.has(id) && Number.isInteger(quantity) && quantity > 0) {
+      quantities.set(id, Math.min(MAX_QUANTITY, (quantities.get(id) || 0) + quantity));
+    }
+  });
+
+  return [...quantities].map(([id, quantity]) => ({
+    ...productById.get(id),
+    quantity
+  }));
 }
 
-function ProductCard({
-  product,
-  onAdd,
-  isFavorite,
-  onToggleFavorite,
-  onDetails
-}) {
+function readIds(value) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map(Number).filter((id) => productById.has(id)))];
+}
+
+function formatPrice(price) {
+  return `${Number(price || 0).toLocaleString("ru-RU")} ₽`;
+}
+
+function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails }) {
   return (
     <article className="react-product-card">
       <button
         type="button"
         className={`favorite-toggle ${isFavorite ? "active" : ""}`}
         onClick={() => onToggleFavorite(product.id)}
-        aria-label={isFavorite ? "Убрать из избранного" : "Добавить в избранное"}
+        aria-label={isFavorite ? `Убрать «${product.name}» из избранного` : `Добавить «${product.name}» в избранное`}
+        aria-pressed={isFavorite}
         title={isFavorite ? "Убрать из избранного" : "Добавить в избранное"}
       >
         {isFavorite ? "♥" : "♡"}
       </button>
-
-      <img src={product.image} alt={product.name} />
-
+      <button type="button" className="product-image-button" onClick={() => onDetails(product)} aria-label={`Подробнее о товаре «${product.name}»`}>
+        <img src={product.image} alt={product.name} loading="lazy" />
+      </button>
       <div className="react-product-info">
-        <span>{product.category}</span>
+        <span className="product-category">{product.category}</span>
         <h3>{product.name}</h3>
-        <p>{formatPrice(product.price)}</p>
-
-        <button type="button" onClick={() => onAdd(product)}>
-          Добавить в корзину
-        </button>
-
-        <button
-          type="button"
-          className="details-button"
-          onClick={() => onDetails(product)}
-        >
-          Подробнее
-        </button>
+        <p className="product-price">{formatPrice(product.price)}</p>
+        <button type="button" className="primary-button" onClick={() => onAdd(product)}>В корзину</button>
+        <button type="button" className="details-button" onClick={() => onDetails(product)}>Подробнее</button>
       </div>
     </article>
   );
 }
 
 function App() {
-  const [cart, setCart] = useState(() => readStorage(CART_KEY, []));
-  const [favorites, setFavorites] = useState(() =>
-    readStorage(FAVORITES_KEY, [])
-  );
-
+  const [cart, setCart] = useState(() => readStorage(CART_KEY, [], readCart));
+  const [favorites, setFavorites] = useState(() => readStorage(FAVORITES_KEY, [], readIds));
+  const [recentIds, setRecentIds] = useState(() => readStorage(RECENT_KEY, [], readIds));
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Все категории");
   const [sorting, setSorting] = useState("default");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [toast, setToast] = useState("");
   const [orderSuccess, setOrderSuccess] = useState("");
 
   useEffect(() => {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { setToast("Не удалось сохранить корзину в этом браузере."); }
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)); } catch { setToast("Не удалось сохранить избранное в этом браузере."); }
   }, [favorites]);
 
-  const categories = [
-    "Все категории",
-    ...new Set(products.map((product) => product.category))
-  ];
+  useEffect(() => {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentIds)); } catch { setToast("Не удалось сохранить историю просмотров."); }
+  }, [recentIds]);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(""), 2600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!selectedProduct) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedProduct(null);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.classList.add("modal-open");
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("modal-open");
+    };
+  }, [selectedProduct]);
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    setRecentIds((current) => [selectedProduct.id, ...current.filter((id) => id !== selectedProduct.id)].slice(0, 6));
+  }, [selectedProduct]);
+
+  const categories = useMemo(() => ["Все категории", ...new Set(products.map((product) => product.category))], []);
 
   const filteredProducts = useMemo(() => {
+    const normalizedSearch = search.trim().toLocaleLowerCase("ru");
     let result = products.filter((product) => {
-      const matchesSearch = product.name
-        .toLowerCase()
-        .includes(search.toLowerCase());
-
-      const matchesCategory =
-        category === "Все категории" || product.category === category;
-
-      return matchesSearch && matchesCategory;
+      const searchable = `${product.name} ${product.category} ${product.description}`.toLocaleLowerCase("ru");
+      return (!normalizedSearch || searchable.includes(normalizedSearch))
+        && (category === "Все категории" || product.category === category)
+        && (!favoritesOnly || favorites.includes(product.id));
     });
 
-    if (sorting === "price-asc") {
-      result = [...result].sort((a, b) => a.price - b.price);
-    }
-
-    if (sorting === "price-desc") {
-      result = [...result].sort((a, b) => b.price - a.price);
-    }
-
-    if (sorting === "name-asc") {
-      result = [...result].sort((a, b) =>
-        a.name.localeCompare(b.name, "ru")
-      );
-    }
-
+    if (sorting === "price-asc") result = [...result].sort((a, b) => a.price - b.price);
+    if (sorting === "price-desc") result = [...result].sort((a, b) => b.price - a.price);
+    if (sorting === "name-asc") result = [...result].sort((a, b) => a.name.localeCompare(b.name, "ru"));
+    if (sorting === "name-desc") result = [...result].sort((a, b) => b.name.localeCompare(a.name, "ru"));
     return result;
-  }, [search, category, sorting]);
+  }, [search, category, sorting, favoritesOnly, favorites]);
 
-  const favoriteProducts = products.filter((product) =>
-    favorites.includes(product.id)
-  );
-
-  const totalQuantity = cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
-
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const favoriteProducts = products.filter((product) => favorites.includes(product.id));
+  const recentProducts = recentIds.map((id) => productById.get(id)).filter(Boolean);
+  const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   const addToCart = (product) => {
+    const existing = cart.find((item) => item.id === product.id);
+    if (existing && existing.quantity >= MAX_QUANTITY) {
+      setToast(`Максимальное количество — ${MAX_QUANTITY} шт.`);
+      return;
+    }
     setOrderSuccess("");
-
-    setCart((currentCart) => {
-      const existing = currentCart.find((item) => item.id === product.id);
-
-      if (existing) {
-        return currentCart.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...currentCart, { ...product, quantity: 1 }];
+    setToast(`«${product.name}» добавлен в корзину`);
+    setCart((current) => {
+      const currentItem = current.find((item) => item.id === product.id);
+      return currentItem
+        ? current.map((item) => item.id === product.id ? { ...item, quantity: Math.min(MAX_QUANTITY, item.quantity + 1) } : item)
+        : [...current, { ...product, quantity: 1 }];
     });
   };
 
-  const increaseQuantity = (id) => {
+  const changeQuantity = (id, delta) => {
     setOrderSuccess("");
-
-    setCart((currentCart) =>
-      currentCart.map((item) =>
-        item.id === id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
-    );
-  };
-
-  const decreaseQuantity = (id) => {
-    setOrderSuccess("");
-
-    setCart((currentCart) =>
-      currentCart
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity - 1 }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
+    setCart((current) => current
+      .map((item) => item.id === id ? { ...item, quantity: Math.max(0, Math.min(MAX_QUANTITY, item.quantity + delta)) } : item)
+      .filter((item) => item.quantity > 0));
   };
 
   const removeFromCart = (id) => {
     setOrderSuccess("");
-    setCart((currentCart) =>
-      currentCart.filter((item) => item.id !== id)
-    );
+    setCart((current) => current.filter((item) => item.id !== id));
+    setToast("Товар удалён из корзины");
   };
 
   const clearCart = () => {
-    setOrderSuccess("");
+    if (!cart.length) return;
     setCart([]);
+    setOrderSuccess("");
+    setToast("Корзина очищена");
   };
 
   const toggleFavorite = (id) => {
-    setFavorites((currentFavorites) =>
-      currentFavorites.includes(id)
-        ? currentFavorites.filter((itemId) => itemId !== id)
-        : [...currentFavorites, id]
-    );
+    const wasFavorite = favorites.includes(id);
+    setFavorites((current) => wasFavorite ? current.filter((itemId) => itemId !== id) : [...current, id]);
+    setToast(wasFavorite ? "Удалено из избранного" : "Добавлено в избранное");
+  };
+
+  const resetFilters = () => {
+    setSearch("");
+    setCategory("Все категории");
+    setSorting("default");
+    setFavoritesOnly(false);
   };
 
   const handleCheckout = (event) => {
     event.preventDefault();
-
-    if (cart.length === 0) {
-      return;
-    }
-
+    if (!cart.length) return;
     const formData = new FormData(event.currentTarget);
-    const customerName = formData.get("customerName");
-
-    setOrderSuccess(
-      `Спасибо, ${customerName}! Ваш заказ оформлен. Сумма заказа: ${formatPrice(totalPrice)}.`
-    );
-
+    const customerName = String(formData.get("customerName") || "").trim();
+    setOrderSuccess(`Спасибо, ${customerName}! Заказ на сумму ${formatPrice(totalPrice)} успешно оформлен. Это демонстрационный заказ — оплата не производится.`);
     setCart([]);
     event.currentTarget.reset();
+    setToast("Заказ успешно оформлен");
   };
 
   return (
     <div className="app">
       <header className="app-header">
-        <a href="#" className="app-logo">SPORTZONE</a>
-
-        <div className="app-label">
-          Корзина: {totalQuantity} | Избранное: {favorites.length}
-        </div>
+        <a href="#" className="app-logo" aria-label="SPORTZONE — на главную">SPORT<span>ZONE</span></a>
+        <nav className="header-summary" aria-label="Сводка магазина">
+          <a href="#cart">Корзина <strong>{totalQuantity}</strong></a>
+          <a href="#favorites">Избранное <strong>{favorites.length}</strong></a>
+        </nav>
       </header>
 
       <main className="app-main">
         <section className="welcome">
           <span className="welcome-label">SPORTZONE STORE</span>
           <h1>Спорт начинается с правильного выбора</h1>
-          <p>
-            Выбирайте спортивные товары, добавляйте их в корзину
-            и сохраняйте понравившиеся товары в избранном.
-          </p>
+          <p>Подбирайте экипировку для тренировок, сохраняйте понравившиеся товары и оформляйте заказ в несколько шагов.</p>
+          <a className="welcome-link" href="#catalog">Перейти к каталогу <span aria-hidden="true">↓</span></a>
         </section>
 
-        <section className="react-catalog">
-          <h2>Каталог товаров</h2>
-
+        <section className="react-catalog" id="catalog">
+          <div className="section-heading">
+            <div><span className="section-kicker">ВЫБИРАЙ СВОЁ</span><h2>Каталог товаров</h2></div>
+            <span className="products-count">Найдено: {filteredProducts.length}</span>
+          </div>
           <div className="catalog-controls">
-            <input
-              type="search"
-              placeholder="Поиск товаров..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-
-            <select
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-            >
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={sorting}
-              onChange={(event) => setSorting(event.target.value)}
-            >
-              <option value="default">Без сортировки</option>
-              <option value="price-asc">Сначала дешевле</option>
-              <option value="price-desc">Сначала дороже</option>
-              <option value="name-asc">По названию</option>
-            </select>
+            <label className="search-control"><span className="sr-only">Поиск товаров</span><input type="search" placeholder="Поиск по названию, категории или описанию..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+            <label><span className="sr-only">Категория</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+            <label><span className="sr-only">Сортировка</span><select value={sorting} onChange={(event) => setSorting(event.target.value)}><option value="default">Сначала популярные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name-asc">По названию: А—Я</option><option value="name-desc">По названию: Я—А</option></select></label>
           </div>
-
-          <p className="products-count">
-            Найдено товаров: {filteredProducts.length}
-          </p>
-
-          {filteredProducts.length === 0 ? (
-            <p className="cart-empty">
-              По вашему запросу товары не найдены.
-            </p>
-          ) : (
-            <div className="react-products">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAdd={addToCart}
-                  isFavorite={favorites.includes(product.id)}
-                  onToggleFavorite={toggleFavorite}
-                  onDetails={setSelectedProduct}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-
-        <section className="favorites-section">
-          <h2>Избранное ({favoriteProducts.length})</h2>
-
-          {favoriteProducts.length === 0 ? (
-            <p className="cart-empty">
-              Вы пока не добавили товары в избранное.
-            </p>
-          ) : (
-            <div className="react-products">
-              {favoriteProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAdd={addToCart}
-                  isFavorite={true}
-                  onToggleFavorite={toggleFavorite}
-                  onDetails={setSelectedProduct}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-
-        <section className="cart-section">
-          <h2>Корзина ({totalQuantity})</h2>
-
-          {cart.length === 0 ? (
-            <p className="cart-empty">Корзина пока пуста.</p>
-          ) : (
-            <div className="cart-list">
-              {cart.map((item) => (
-                <div className="cart-item" key={item.id}>
-                  <div className="cart-item-info">
-                    <h3>{item.name}</h3>
-                    <p>{formatPrice(item.price)} за шт.</p>
-                    <strong>
-                      {formatPrice(item.price * item.quantity)}
-                    </strong>
-                  </div>
-
-                  <div className="cart-item-controls">
-                    <button
-                      type="button"
-                      onClick={() => decreaseQuantity(item.id)}
-                    >
-                      −
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button
-                      type="button"
-                      onClick={() => increaseQuantity(item.id)}
-                    >
-                      +
-                    </button>
-
-                    <button
-                      type="button"
-                      className="cart-remove"
-                      onClick={() => removeFromCart(item.id)}
-                    >
-                      Удалить
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="cart-total">
-            <span>Итого:</span>
-            <strong>{formatPrice(totalPrice)}</strong>
+          <div className="catalog-extra-controls">
+            <label className="favorites-filter"><input type="checkbox" checked={favoritesOnly} onChange={(event) => setFavoritesOnly(event.target.checked)} /> Только избранное</label>
+            <button type="button" className="text-button" onClick={resetFilters}>Сбросить фильтры</button>
           </div>
-
-          <button
-            type="button"
-            className="cart-clear"
-            onClick={clearCart}
-          >
-            Очистить корзину
-          </button>
+          {filteredProducts.length ? <div className="react-products">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} />)}</div> : <div className="empty-state"><strong>Ничего не найдено</strong><p>Измените поисковый запрос или сбросьте фильтры.</p><button type="button" className="secondary-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
         </section>
 
-        <section className="checkout-section">
-          <h2>Оформление заказа</h2>
+        <section className="favorites-section" id="favorites">
+          <div className="section-heading"><div><span className="section-kicker">СОХРАНЁННОЕ</span><h2>Избранное</h2></div><span className="products-count">{favoriteProducts.length} товаров</span></div>
+          {favoriteProducts.length ? <div className="react-products">{favoriteProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} />)}</div> : <p className="empty-state">Здесь появятся товары, отмеченные сердечком.</p>}
+        </section>
 
-          {orderSuccess && (
-            <div className="order-success" role="status">
-              {orderSuccess}
-            </div>
-          )}
+        {recentProducts.length > 0 && <section className="recent-section"><div className="section-heading"><div><span className="section-kicker">ВЫ УЖЕ СМОТРЕЛИ</span><h2>Недавно просмотренные</h2></div></div><div className="recent-list">{recentProducts.map((product) => <button type="button" className="recent-item" key={product.id} onClick={() => setSelectedProduct(product)}><img src={product.image} alt="" loading="lazy" /><span>{product.name}</span><strong>{formatPrice(product.price)}</strong></button>)}</div></section>}
 
-          {cart.length === 0 ? (
-            <p className="cart-empty">
-              Добавьте товары в корзину, чтобы оформить заказ.
-            </p>
-          ) : (
-            <form className="checkout-form" onSubmit={handleCheckout}>
-              <label>
-                ФИО
-                <input
-                  type="text"
-                  name="customerName"
-                  placeholder="Введите ваше ФИО"
-                  minLength="3"
-                  required
-                />
-              </label>
+        <section className="cart-section" id="cart">
+          <div className="section-heading"><div><span className="section-kicker">ВАШ ВЫБОР</span><h2>Корзина</h2></div><span className="products-count">{totalQuantity} шт.</span></div>
+          {!cart.length ? <p className="empty-state">Корзина пока пуста. Добавьте товары из каталога.</p> : <div className="cart-list">{cart.map((item) => <div className="cart-item" key={item.id}><img src={item.image} alt="" loading="lazy" /><div className="cart-item-info"><h3>{item.name}</h3><p>{formatPrice(item.price)} за штуку</p><strong>{formatPrice(item.price * item.quantity)}</strong></div><div className="cart-item-controls"><button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label={`Уменьшить количество: ${item.name}`}>−</button><output aria-label="Количество">{item.quantity}</output><button type="button" onClick={() => changeQuantity(item.id, 1)} disabled={item.quantity >= MAX_QUANTITY} aria-label={`Увеличить количество: ${item.name}`}>+</button><button type="button" className="cart-remove" onClick={() => removeFromCart(item.id)}>Удалить</button></div></div>)}</div>}
+          <div className="cart-total"><span>Итого</span><strong>{formatPrice(totalPrice)}</strong></div>
+          <button type="button" className="cart-clear" onClick={clearCart} disabled={!cart.length}>Очистить корзину</button>
+        </section>
 
-              <label>
-                Телефон
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="+7 900 000-00-00"
-                  pattern="[+]?[0-9\s()-]{10,}"
-                  required
-                />
-              </label>
-
-              <label>
-                Электронная почта
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="example@mail.ru"
-                  required
-                />
-              </label>
-
-              <label>
-                Адрес доставки
-                <textarea
-                  name="address"
-                  placeholder="Введите адрес доставки"
-                  rows="3"
-                  minLength="5"
-                  required
-                />
-              </label>
-
-              <div className="checkout-total">
-                К оплате: {formatPrice(totalPrice)}
-              </div>
-
-              <button type="submit" className="checkout-button">
-                Подтвердить заказ
-              </button>
-            </form>
-          )}
+        <section className="checkout-section" id="checkout">
+          <div className="section-heading"><div><span className="section-kicker">ПОСЛЕДНИЙ ШАГ</span><h2>Оформление заказа</h2></div></div>
+          {orderSuccess && <div className="order-success" role="status">{orderSuccess}</div>}
+          {!cart.length ? <p className="empty-state">Добавьте товары в корзину, чтобы перейти к оформлению.</p> : <form className="checkout-form" onSubmit={handleCheckout}>
+            <label>ФИО<input type="text" name="customerName" placeholder="Иванов Иван Иванович" autoComplete="name" minLength="3" maxLength="80" required /></label>
+            <label>Телефон<input type="tel" name="phone" placeholder="+7 900 000-00-00" autoComplete="tel" pattern="[+]?[0-9\s()-]{10,}" title="Введите телефон: не менее 10 цифр" required /></label>
+            <label>Электронная почта<input type="email" name="email" placeholder="example@mail.ru" autoComplete="email" maxLength="120" required /></label>
+            <label>Адрес доставки<textarea name="address" placeholder="Город, улица, дом, квартира" autoComplete="street-address" rows="3" minLength="5" maxLength="250" required /></label>
+            <div className="checkout-total"><span>К оплате</span><strong>{formatPrice(totalPrice)}</strong></div>
+            <p className="demo-note">Демонстрационное оформление: реальные платежи и доставка не выполняются.</p>
+            <button type="submit" className="checkout-button">Подтвердить заказ</button>
+          </form>}
         </section>
       </main>
 
-      {selectedProduct && (
-        <div
-          className="modal-overlay"
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            className="product-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="modal-close"
-              onClick={() => setSelectedProduct(null)}
-              aria-label="Закрыть"
-            >
-              ×
-            </button>
-
-            <img
-              src={selectedProduct.image}
-              alt={selectedProduct.name}
-            />
-
-            <div className="modal-info">
-              <span>{selectedProduct.category}</span>
-              <h2 id="modal-title">{selectedProduct.name}</h2>
-              <p>{selectedProduct.description}</p>
-
-              <h3>Характеристики</h3>
-
-              <ul>
-                {selectedProduct.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-
-              <strong>{formatPrice(selectedProduct.price)}</strong>
-
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart(selectedProduct);
-                  setSelectedProduct(null);
-                }}
-              >
-                Добавить в корзину
-              </button>
-            </div>
-          </div>
+      {selectedProduct && <div className="modal-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProduct(null); }}>
+        <div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <button type="button" className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Закрыть окно">×</button>
+          <img src={selectedProduct.image} alt={selectedProduct.name} />
+          <div className="modal-info"><span className="product-category">{selectedProduct.category}</span><h2 id="modal-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><h3>Характеристики</h3><ul>{selectedProduct.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><strong className="modal-price">{formatPrice(selectedProduct.price)}</strong><button type="button" className="primary-button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Добавить в корзину</button></div>
         </div>
-      )}
+      </div>}
 
-      <footer className="app-footer">
-        SPORTZONE — магазин спортивных товаров
-      </footer>
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
+      <footer className="app-footer"><strong>SPORTZONE</strong><span>Магазин спортивных товаров</span></footer>
     </div>
   );
 }
