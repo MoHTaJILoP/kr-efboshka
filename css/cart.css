@@ -1,0 +1,5 @@
+.cart-nav-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:20px;background:#168b7e;color:#fff;font-size:10px;font-weight:900;vertical-align:middle}
+.cart-add-button{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:9px;padding:9px 14px;border:0;border-radius:9px;background:#168b7e;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s}
+.cart-add-button:hover,.cart-add-button.is-added{background:#106f65;transform:translateY(-1px)}
+.product-page__cart-link{display:inline-block;margin:12px 0 0 12px;color:#168b7e;font-size:14px;font-weight:750;text-decoration:none}
+@media(max-width:600px){.product-page__cart-link{margin-left:0;margin-top:14px}}
