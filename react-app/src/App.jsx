@@ -657,7 +657,7 @@ function App() {
         <nav className="header-summary" aria-label="Сводка магазина">
           <a href="#cart">Корзина <strong>{totalQuantity}</strong></a>
           <a href="#favorites">Избранное <strong>{favorites.length}</strong></a>
-          <a href="#reviews">Отзывы <strong>{Object.values(reviews).reduce((sum, list) => sum + list.length, 0)}</strong></a>
+          <a className="header-reviews-tab" href="#reviews">Отзывы <strong>{Object.values(reviews).reduce((sum, list) => sum + list.length, 0)}</strong></a>
         </nav>
       </header>
 
