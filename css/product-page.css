@@ -125,3 +125,11 @@
   .product-page .product-card__button { width: 100%; }
   .product-page__characteristics { margin-top: 24px; }
 }
+
+/* Ensure the product title stays readable on the dark background */
+#product-name {
+  color: #ffffff !important;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+}
