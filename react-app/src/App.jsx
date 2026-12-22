@@ -334,7 +334,7 @@ function GearBuilder({ products, onAddBundle }) {
         <button type="button" className="primary-button" disabled={!selectedShoe || !selectedShirt} onClick={() => onAddBundle([
           { product: selectedShoe, variant: `Размер EU ${shoeSize}` },
           { product: selectedShirt, variant: `Размер ${shirtSize}` }
-        ])}>Добавить комплект в корзину</button>
+        ])}>Добавить комплект и перейти к заказу</button>
       </div>
       <p className="gear-builder-note">Размеры сохранятся в корзине вместе с выбранными товарами. Перед подтверждением заказа можно изменить количество или удалить позицию.</p>
     </section>
@@ -464,6 +464,9 @@ function App() {
       return next;
     });
     setToast("Комплект добавлен в корзину");
+    window.setTimeout(() => {
+      document.getElementById("cart")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
   };
 
   const changeQuantity = (key, delta) => {
