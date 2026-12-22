@@ -5,6 +5,7 @@ import "./App.css";
 const CART_KEY = "sportzone-cart-react";
 const FAVORITES_KEY = "sportzone-favorites-react";
 const RECENT_KEY = "sportzone-recent-react";
+const RATINGS_KEY = "sportzone-ratings-react";
 const MAX_QUANTITY = 99;
 const productById = new Map(products.map((product) => [product.id, product]));
 
@@ -41,11 +42,38 @@ function readIds(value) {
   return [...new Set(value.map(Number).filter((id) => productById.has(id)))];
 }
 
+function readRatings(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).flatMap(([key, rating]) => {
+    const id = Number(key);
+    const total = Number(rating?.total);
+    const count = Number(rating?.count);
+    const userRating = Number(rating?.userRating);
+    if (!productById.has(id) || !Number.isFinite(total) || total < 0 || !Number.isInteger(count) || count < 0 || !Number.isInteger(userRating) || userRating < 0 || userRating > 5) return [];
+    return [[id, { total, count, userRating }]];
+  }));
+}
+
 function formatPrice(price) {
   return `${Number(price || 0).toLocaleString("ru-RU")} ₽`;
 }
 
-function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails }) {
+function ProductRating({ rating, onRate, productName }) {
+  const average = rating.count ? rating.total / rating.count : 0;
+  return (
+    <div className="product-rating" aria-label={rating.count ? `Рейтинг ${average.toFixed(1)} из 5, оценок: ${rating.count}` : "Пока нет оценок"}>
+      <div className="rating-stars" role="group" aria-label={`Оцените товар «${productName}»`}>
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button key={star} type="button" className={`rating-star ${star <= (rating.userRating || Math.round(average)) ? "selected" : ""}`} onClick={() => onRate(star)} aria-label={`${star} из 5`} aria-pressed={rating.userRating === star}>★</button>
+        ))}
+      </div>
+      <span className="rating-value">{rating.count ? `${average.toFixed(1)} · ${rating.count} оцен.` : "Нет оценок"}</span>
+      {rating.userRating > 0 && <span className="your-rating">Ваша оценка: {rating.userRating}</span>}
+    </div>
+  );
+}
+
+function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails, rating, onRate }) {
   return (
     <article className="react-product-card">
       <button
@@ -64,6 +92,7 @@ function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails }
       <div className="react-product-info">
         <span className="product-category">{product.category}</span>
         <h3>{product.name}</h3>
+        <ProductRating rating={rating} onRate={(value) => onRate(product.id, value)} productName={product.name} />
         <p className="product-price">{formatPrice(product.price)}</p>
         <button type="button" className="primary-button" onClick={() => onAdd(product)}>В корзину</button>
         <button type="button" className="details-button" onClick={() => onDetails(product)}>Подробнее</button>
@@ -76,6 +105,7 @@ function App() {
   const [cart, setCart] = useState(() => readStorage(CART_KEY, [], readCart));
   const [favorites, setFavorites] = useState(() => readStorage(FAVORITES_KEY, [], readIds));
   const [recentIds, setRecentIds] = useState(() => readStorage(RECENT_KEY, [], readIds));
+  const [ratings, setRatings] = useState(() => readStorage(RATINGS_KEY, {}, readRatings));
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Все категории");
   const [sorting, setSorting] = useState("default");
@@ -95,6 +125,10 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentIds)); } catch { setToast("Не удалось сохранить историю просмотров."); }
   }, [recentIds]);
+
+  useEffect(() => {
+    try { localStorage.setItem(RATINGS_KEY, JSON.stringify(ratings)); } catch { setToast("Не удалось сохранить оценки товаров."); }
+  }, [ratings]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -179,6 +213,19 @@ function App() {
     setToast("Корзина очищена");
   };
 
+  const rateProduct = (id, value) => {
+    setRatings((current) => {
+      const previous = current[id] || { total: 0, count: 0, userRating: 0 };
+      if (previous.userRating === value) return current;
+      const total = previous.total - previous.userRating + value;
+      const count = previous.userRating ? previous.count : previous.count + 1;
+      return { ...current, [id]: { total, count, userRating: value } };
+    });
+    setToast("Ваша оценка сохранена");
+  };
+
+  const getRating = (id) => ratings[id] || { total: 0, count: 0, userRating: 0 };
+
   const toggleFavorite = (id) => {
     const wasFavorite = favorites.includes(id);
     setFavorites((current) => wasFavorite ? current.filter((itemId) => itemId !== id) : [...current, id]);
@@ -235,7 +282,7 @@ function App() {
             <label className="favorites-filter"><input type="checkbox" checked={favoritesOnly} onChange={(event) => setFavoritesOnly(event.target.checked)} /> Только избранное</label>
             <button type="button" className="text-button" onClick={resetFilters}>Сбросить фильтры</button>
           </div>
-          {filteredProducts.length ? <div className="react-products">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} />)}</div> : <div className="empty-state"><strong>Ничего не найдено</strong><p>Измените поисковый запрос или сбросьте фильтры.</p><button type="button" className="secondary-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
+          {filteredProducts.length ? <div className="react-products">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} rating={getRating(product.id)} onRate={rateProduct} />)}</div> : <div className="empty-state"><strong>Ничего не найдено</strong><p>Измените поисковый запрос или сбросьте фильтры.</p><button type="button" className="secondary-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
         </section>
 
         <section className="favorites-section" id="favorites">
@@ -271,11 +318,11 @@ function App() {
         <div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <button type="button" className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Закрыть окно">×</button>
           <img src={selectedProduct.image} alt={selectedProduct.name} />
-          <div className="modal-info"><span className="product-category">{selectedProduct.category}</span><h2 id="modal-title">{selectedProduct.name}</h2><p>{selectedProduct.description}</p><h3>Характеристики</h3><ul>{selectedProduct.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><strong className="modal-price">{formatPrice(selectedProduct.price)}</strong><button type="button" className="primary-button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Добавить в корзину</button></div>
+          <div className="modal-info"><span className="product-category">{selectedProduct.category}</span><h2 id="modal-title">{selectedProduct.name}</h2><ProductRating rating={getRating(selectedProduct.id)} onRate={(value) => rateProduct(selectedProduct.id, value)} productName={selectedProduct.name} /><p>{selectedProduct.description}</p><h3>Характеристики</h3><ul>{selectedProduct.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><strong className="modal-price">{formatPrice(selectedProduct.price)}</strong><button type="button" className="primary-button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Добавить в корзину</button></div>
         </div>
       </div>}
 
-      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
+      {toast && <div className="toast" role="status" aria-live="polite"><span className="toast-icon" aria-hidden="true">✓</span><span>{toast}</span><button type="button" className="toast-close" onClick={() => setToast("")} aria-label="Закрыть уведомление">×</button></div>}
       <footer className="app-footer"><strong>SPORTZONE</strong><span>Магазин спортивных товаров</span></footer>
     </div>
   );
