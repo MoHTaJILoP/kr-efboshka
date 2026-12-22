@@ -60,9 +60,12 @@ const products = {
 };
 
 const params = new URLSearchParams(window.location.search);
-const productId = params.get("id") || "shoes";
-const product = products[productId] || products.shoes;
+const productId = params.get("id");
+const product = products[productId];
 
+if (!product) {
+  window.location.replace("catalog.html");
+} else {
 const formatPrice = (price) => new Intl.NumberFormat("ru-RU").format(price) + " ₽";
 
 document.title = product.name + " — SPORTZONE";
@@ -86,3 +89,9 @@ product.characteristics.forEach(([name, value]) => {
   row.append(heading, cell);
   characteristics.append(row);
 });
+
+const orderLink = document.querySelector(".product-details__info .product-card__button");
+if (orderLink) {
+  orderLink.href = `order.html?product=${encodeURIComponent(productId)}`;
+}
+}
