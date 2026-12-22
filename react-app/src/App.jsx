@@ -213,6 +213,7 @@ function ReviewsHub({ products, reviews, onAddReview }) {
   const [productId, setProductId] = useState(String(products[0]?.id ?? ""));
   const [name, setName] = useState("");
   const [reviewText, setReviewText] = useState("");
+  const [reviewRating, setReviewRating] = useState("5");
   const [message, setMessage] = useState("");
 
   const allReviews = products.flatMap((product) =>
@@ -230,17 +231,19 @@ function ReviewsHub({ products, reviews, onAddReview }) {
     onAddReview(Number(productId), {
       name: cleanName,
       text: cleanText,
+      rating: Number(reviewRating),
       date: new Date().toLocaleDateString("ru-RU")
     });
     setName("");
     setReviewText("");
+    setReviewRating("5");
     setMessage("Спасибо! Ваш отзыв опубликован.");
   };
 
   return (
     <section className="reviews-hub" id="reviews">
       <div className="section-heading">
-        <div><span className="section-kicker">МНЕНИЕ ПОКУПАТЕЛЕЙ</span><h2>Отзывы</h2></div>
+        <div><span className="section-kicker">МНЕНИЕ ПОКУПАТЕЛЕЙ</span><h2>Отзывы покупателей</h2></div>
         <span className="products-count">{allReviews.length} отзывов</span>
       </div>
       <div className="reviews-hub-layout">
@@ -249,6 +252,15 @@ function ReviewsHub({ products, reviews, onAddReview }) {
           <label>Товар
             <select value={productId} onChange={(event) => setProductId(event.target.value)} required>
               {products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}
+            </select>
+          </label>
+          <label>Ваша оценка
+            <select value={reviewRating} onChange={(event) => setReviewRating(event.target.value)}>
+              <option value="5">★★★★★ — Отлично</option>
+              <option value="4">★★★★☆ — Хорошо</option>
+              <option value="3">★★★☆☆ — Нормально</option>
+              <option value="2">★★☆☆☆ — Плохо</option>
+              <option value="1">★☆☆☆☆ — Очень плохо</option>
             </select>
           </label>
           <label>Ваше имя
@@ -260,11 +272,12 @@ function ReviewsHub({ products, reviews, onAddReview }) {
           {message && <p className="review-form-message" role="status">{message}</p>}
           <button type="submit" className="primary-button">Опубликовать отзыв</button>
         </form>
-        <div className="reviews-hub-list">
+        <div className="reviews-hub-list" aria-live="polite">
           {allReviews.length ? allReviews.map((review, index) => (
             <article className="review-item review-hub-item" key={review.id || `${review.productId}-${review.date}-${index}`}>
               <div className="review-meta"><strong>{review.name}</strong><time>{review.date}</time></div>
               <span className="review-product-name">{review.productName}</span>
+              {review.rating > 0 && <div className="review-stars" aria-label={`Оценка: ${review.rating} из 5`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</div>}
               <p>{review.text}</p>
             </article>
           )) : <div className="empty-state"><strong>Пока нет отзывов</strong><p>Оставьте первый отзыв о товаре SPORTZONE.</p></div>}
