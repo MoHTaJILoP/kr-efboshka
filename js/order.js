@@ -22,6 +22,9 @@ if (orderForm) {
   };
 
   const formatPrice = (price) => new Intl.NumberFormat("ru-RU").format(price) + " ₽";
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
 
   function getSelectedProducts() {
     return productRows
@@ -31,43 +34,31 @@ if (orderForm) {
         const quantityInput = row.querySelector('input[type="number"]');
         const quantity = Math.min(99, Math.max(1, Number(quantityInput.value) || 1));
         const price = Number(row.dataset.price);
-
-        return {
-          id: checkbox.value,
-          name: productNames[checkbox.value],
-          price,
-          quantity,
-          subtotal: price * quantity
-        };
+        return { id: checkbox.value, name: productNames[checkbox.value], price, quantity, subtotal: price * quantity };
       });
   }
 
   function updateOrder() {
-    let total = 0;
     const selected = getSelectedProducts();
+    let total = 0;
 
     productRows.forEach((row) => {
-      const checkbox = row.querySelector(".order-product__check");
+      const checked = row.querySelector(".order-product__check").checked;
       const quantityInput = row.querySelector('input[type="number"]');
-      const isSelected = checkbox.checked;
-
-      row.classList.toggle("is-selected", isSelected);
-      quantityInput.disabled = !isSelected;
-
-      if (isSelected) {
-        quantityInput.value = Math.min(99, Math.max(1, Number(quantityInput.value) || 1));
-      }
+      row.classList.toggle("is-selected", checked);
+      quantityInput.disabled = !checked;
+      if (checked) quantityInput.value = Math.min(99, Math.max(1, Number(quantityInput.value) || 1));
     });
 
-    if (selected.length === 0) {
+    if (!selected.length) {
       summaryItems.innerHTML = '<p class="order-summary__empty">Вы ещё не выбрали товары.</p>';
-      selectionHint.textContent = "Пока ничего не выбрано. Отметьте один или несколько товаров.";
+      selectionHint.textContent = "Отметьте один или несколько товаров и укажите количество.";
     } else {
       summaryItems.innerHTML = selected.map((item) => {
         total += item.subtotal;
-        return '<div class="order-summary__item"><span>' + item.name + ' × ' + item.quantity + '</span><strong>' + formatPrice(item.subtotal) + '</strong></div>';
+        return '<div class="order-summary__item"><span>' + escapeHtml(item.name) + ' × ' + item.quantity + '</span><strong>' + formatPrice(item.subtotal) + '</strong></div>';
       }).join("");
-      selectionHint.textContent = "Выбрано товаров: " + selected.length + ". Количество можно изменить рядом с каждой позицией.";
+      selectionHint.textContent = "Выбрано позиций: " + selected.length + ". Количество можно настроить отдельно для каждой.";
     }
 
     totalElement.textContent = formatPrice(total);
@@ -77,23 +68,22 @@ if (orderForm) {
   productRows.forEach((row) => {
     row.querySelector(".order-product__check").addEventListener("change", updateOrder);
     row.querySelector('input[type="number"]').addEventListener("input", updateOrder);
+    row.querySelector('input[type="number"]').addEventListener("change", updateOrder);
   });
 
   const requestedProduct = new URLSearchParams(window.location.search).get("product");
   if (requestedProduct) {
     const requestedRow = productRows.find((row) => row.dataset.product === requestedProduct);
-    if (requestedRow) {
-      requestedRow.querySelector(".order-product__check").checked = true;
-    }
+    if (requestedRow) requestedRow.querySelector(".order-product__check").checked = true;
   }
 
   updateOrder();
 
   orderForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
     const selected = updateOrder();
-    if (selected.length === 0) {
+
+    if (!selected.length) {
       selectionHint.textContent = "Сначала выберите хотя бы один товар.";
       document.getElementById("products-heading").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -110,9 +100,9 @@ if (orderForm) {
     const total = selected.reduce((sum, item) => sum + item.subtotal, 0);
 
     successDetails.innerHTML =
-      '<p><strong>Покупатель:</strong> ' + customerName.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char])) + '</p>' +
-      '<ul>' + selected.map((item) => '<li>' + item.name + ' — ' + item.quantity + ' шт. · ' + formatPrice(item.subtotal) + '</li>').join("") + '</ul>' +
-      '<p><strong>Способ получения:</strong> ' + deliveryName + '</p>' +
+      '<p><strong>Покупатель:</strong> ' + escapeHtml(customerName) + '</p>' +
+      '<ul>' + selected.map((item) => '<li>' + escapeHtml(item.name) + ' — ' + item.quantity + ' шт. · ' + formatPrice(item.subtotal) + '</li>').join("") + '</ul>' +
+      '<p><strong>Способ получения:</strong> ' + escapeHtml(deliveryName) + '</p>' +
       '<p><strong>Итого за товары:</strong> ' + formatPrice(total) + '</p>';
 
     successBlock.hidden = false;
