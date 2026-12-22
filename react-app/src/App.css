@@ -1475,3 +1475,147 @@ textarea:focus-visible {
     grid-column: auto;
   }
 }
+
+
+.gear-builder {
+  margin: 22px 0 18px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #465329;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 90% 5%, rgba(199,255,0,.1), transparent 42%), #1b2118;
+}
+
+.gear-builder-heading h3 {
+  margin: 8px 0;
+  color: #fff;
+  font-size: clamp(21px, 2.5vw, 27px);
+}
+
+.gear-builder-heading p {
+  max-width: 650px;
+  margin: 0;
+  color: #b7c0b3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gear-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.gear-choice {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid #39452d;
+  border-radius: 11px;
+  background: rgba(8, 13, 10, .45);
+}
+
+.gear-choice-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(199,255,0,.12);
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.gear-choice h4 {
+  margin: 4px 0 14px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.gear-choice label {
+  display: grid;
+  gap: 7px;
+  margin-top: 11px;
+  color: #d6ded1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gear-choice select {
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 11px;
+  border: 1px solid #465329;
+  border-radius: 8px;
+  outline: none;
+  background: #111613;
+  color: #f4f6f7;
+  font: inherit;
+  font-size: 13px;
+}
+
+.gear-choice select:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px rgba(199,255,0,.1);
+}
+
+.gear-builder-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #39452d;
+}
+
+.gear-builder-total {
+  display: grid;
+  gap: 4px;
+}
+
+.gear-builder-total span {
+  color: #aeb9a6;
+  font-size: 12px;
+}
+
+.gear-builder-total strong {
+  color: var(--lime);
+  font-size: 24px;
+}
+
+.gear-builder-bottom .primary-button {
+  min-height: 46px;
+}
+
+.gear-builder-note {
+  margin: 13px 0 0;
+  color: #929e92;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cart-item-variant {
+  margin: 3px 0 6px;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .gear-builder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gear-builder-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .gear-builder-bottom .primary-button {
+    width: 100%;
+  }
+}
