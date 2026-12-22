@@ -9,18 +9,17 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/redesign.css">
   <link rel="stylesheet" href="css/theme-refresh.css">
+  <script src="js/order.js" defer></script>
 </head>
 <body class="order-page">
-
   <header class="site-header">
     <div class="site-header__inner">
       <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
-
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a href="index.html" class="site-nav__link">Главная</a></li>
           <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
-          <li><a href="order.html" class="site-nav__link site-nav__link--active">Заказать</a></li>
+          <li><a href="order.html" class="site-nav__link site-nav__link--active" aria-current="page">Заказать</a></li>
           <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
         </ul>
       </nav>
@@ -28,158 +27,180 @@
   </header>
 
   <main>
-    <section class="section">
+    <section class="section order-section">
       <div class="container">
-        <h1>Оформление заказа</h1>
-        <p>Заполните форму, чтобы оформить заказ на спортивные товары.</p>
+        <div class="order-intro">
+          <span class="order-eyebrow">SPORTZONE · ОФОРМЛЕНИЕ</span>
+          <h1>Оформление заказа</h1>
+          <p>Выберите нужные товары, укажите количество и заполните контактные данные. В одном заказе можно оформить сразу несколько позиций.</p>
+        </div>
 
-        <form class="order-form" action="#" method="post">
+        <form class="order-form" id="order-form">
+          <section class="order-products-section" aria-labelledby="products-heading">
+            <div class="order-section-heading">
+              <div>
+                <span class="order-step">01 / ВЫБОР ТОВАРОВ</span>
+                <h2 id="products-heading">Что добавим в заказ?</h2>
+              </div>
+              <span class="order-selection-badge">10 товаров в каталоге</span>
+            </div>
+            <p class="order-selection-hint" id="order-selection-hint" aria-live="polite"></p>
 
-          <div class="form-group">
-            <label for="customer-name">Ваше имя</label>
-            <input
-              type="text"
-              id="customer-name"
-              name="customer-name"
-              placeholder="Введите ваше имя"
-              required
-            >
+            <div class="order-products-grid">
+              <article class="order-product" data-product="shoes" data-price="6990">
+                <label class="order-product__main" for="product-shoes">
+                  <input class="order-product__check" id="product-shoes" type="checkbox" value="shoes">
+                  <span class="order-product__name">Беговые кроссовки</span>
+                  <span class="order-product__price">6 990 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-shoes">Количество</label><input id="quantity-shoes" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="equipment" data-price="3490">
+                <label class="order-product__main" for="product-equipment">
+                  <input class="order-product__check" id="product-equipment" type="checkbox" value="equipment">
+                  <span class="order-product__name">Набор гантелей</span><span class="order-product__price">3 490 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-equipment">Количество</label><input id="quantity-equipment" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="clothes" data-price="1590">
+                <label class="order-product__main" for="product-clothes">
+                  <input class="order-product__check" id="product-clothes" type="checkbox" value="clothes">
+                  <span class="order-product__name">Коврик для фитнеса</span><span class="order-product__price">1 590 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-clothes">Количество</label><input id="quantity-clothes" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="backpack" data-price="2490">
+                <label class="order-product__main" for="product-backpack">
+                  <input class="order-product__check" id="product-backpack" type="checkbox" value="backpack">
+                  <span class="order-product__name">Спортивный рюкзак</span><span class="order-product__price">2 490 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-backpack">Количество</label><input id="quantity-backpack" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="fitball" data-price="1990">
+                <label class="order-product__main" for="product-fitball">
+                  <input class="order-product__check" id="product-fitball" type="checkbox" value="fitball">
+                  <span class="order-product__name">Фитбол</span><span class="order-product__price">1 990 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-fitball">Количество</label><input id="quantity-fitball" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="jump-rope" data-price="790">
+                <label class="order-product__main" for="product-jump-rope">
+                  <input class="order-product__check" id="product-jump-rope" type="checkbox" value="jump-rope">
+                  <span class="order-product__name">Скакалка</span><span class="order-product__price">790 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-jump-rope">Количество</label><input id="quantity-jump-rope" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="shirt" data-price="1890">
+                <label class="order-product__main" for="product-shirt">
+                  <input class="order-product__check" id="product-shirt" type="checkbox" value="shirt">
+                  <span class="order-product__name">Футболка спортивная</span><span class="order-product__price">1 890 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-shirt">Количество</label><input id="quantity-shirt" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="bottle" data-price="690">
+                <label class="order-product__main" for="product-bottle">
+                  <input class="order-product__check" id="product-bottle" type="checkbox" value="bottle">
+                  <span class="order-product__name">Бутылка для воды</span><span class="order-product__price">690 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-bottle">Количество</label><input id="quantity-bottle" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="resistance-band" data-price="990">
+                <label class="order-product__main" for="product-resistance-band">
+                  <input class="order-product__check" id="product-resistance-band" type="checkbox" value="resistance-band">
+                  <span class="order-product__name">Набор фитнес-резинок</span><span class="order-product__price">990 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-resistance-band">Количество</label><input id="quantity-resistance-band" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+              <article class="order-product" data-product="basketball" data-price="2290">
+                <label class="order-product__main" for="product-basketball">
+                  <input class="order-product__check" id="product-basketball" type="checkbox" value="basketball">
+                  <span class="order-product__name">Баскетбольный мяч</span><span class="order-product__price">2 290 ₽</span>
+                </label>
+                <div class="order-product__quantity"><label for="quantity-basketball">Количество</label><input id="quantity-basketball" type="number" min="1" max="99" value="1" disabled></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="order-summary" aria-labelledby="summary-heading">
+            <div class="order-section-heading">
+              <div><span class="order-step">02 / ВАШ ЗАКАЗ</span><h2 id="summary-heading">Итого</h2></div>
+            </div>
+            <div id="order-summary-items"><p class="order-summary__empty">Вы ещё не выбрали товары.</p></div>
+            <div class="order-summary__total"><span>Общая стоимость товаров</span><strong id="order-total">0 ₽</strong></div>
+            <p class="order-summary__note">Стоимость доставки уточняется при подтверждении заказа.</p>
+          </section>
+
+          <section class="order-customer" aria-labelledby="customer-heading">
+            <div class="order-section-heading">
+              <div><span class="order-step">03 / КОНТАКТЫ И ДОСТАВКА</span><h2 id="customer-heading">Куда доставить заказ?</h2></div>
+            </div>
+            <div class="order-fields">
+              <div class="form-group"><label for="customer-name">Ваше имя</label><input type="text" id="customer-name" name="customer-name" placeholder="Как к вам обращаться" autocomplete="name" required></div>
+              <div class="form-group"><label for="customer-email">Электронная почта</label><input type="email" id="customer-email" name="customer-email" placeholder="example@mail.com" autocomplete="email" required></div>
+              <div class="form-group"><label for="customer-phone">Телефон</label><input type="tel" id="customer-phone" name="customer-phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" required></div>
+              <div class="form-group"><label for="delivery">Способ получения</label><select id="delivery" name="delivery" required><option value="">Выберите способ</option><option value="courier">Курьерская доставка</option><option value="pickup">Самовывоз</option></select></div>
+
+            </div>
+          </section>
+
+          <button type="submit" class="product-card__button order-submit">Отправить заявку на заказ</button>
+          <p class="order-demo-note">Это демонстрационная форма учебного сайта: заявка не отправляется на сервер, оплата не производится.</p>
+          <div class="order-success" id="order-success" role="status" hidden>
+            <h2>Заявка сформирована!</h2>
+            <p>Проверьте состав заказа:</p>
+            <div id="order-success-details"></div>
+            <button type="button" class="order-success__close" onclick="window.location.href='catalog.html'">Вернуться в каталог</button>
           </div>
-
-          <div class="form-group">
-            <label for="customer-email">Электронная почта</label>
-            <input
-              type="email"
-              id="customer-email"
-              name="customer-email"
-              placeholder="example@mail.com"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="customer-phone">Телефон</label>
-            <input
-              type="tel"
-              id="customer-phone"
-              name="customer-phone"
-              placeholder="+7 (999) 123-45-67"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="product">Выберите товар</label>
-            <select id="product" name="product" required>
-              <option value="">Выберите товар</option>
-              <option value="shoes">Беговые кроссовки</option>
-              <option value="equipment">Набор гантелей</option>
-              <option value="clothes">Коврик для фитнеса</option>
-              <option value="backpack">Спортивный рюкзак</option>
-              <option value="fitball">Фитбол</option>
-              <option value="jump-rope">Скакалка</option>
-              <option value="shirt">Футболка спортивная</option>
-              <option value="bottle">Бутылка для воды</option>
-              <option value="resistance-band">Набор фитнес-резинок</option>
-              <option value="basketball">Баскетбольный мяч</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="quantity">Количество</label>
-            <input
-              type="number"
-              id="quantity"
-              name="quantity"
-              min="1"
-              value="1"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="delivery">Способ доставки</label>
-            <select id="delivery" name="delivery" required>
-              <option value="">Выберите способ доставки</option>
-              <option value="courier">Курьерская доставка</option>
-              <option value="pickup">Самовывоз</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="comment">Комментарий к заказу</label>
-            <textarea
-              id="comment"
-              name="comment"
-              rows="4"
-              placeholder="Дополнительная информация"
-            ></textarea>
-          </div>
-
-          <button type="submit" class="product-card__button">
-            Оформить заказ
-          </button>
-
         </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-  <div class="footer-benefits">
-    <div class="footer-benefit"><span class="footer-benefit__number">01</span><div><strong>Всё для тренировок</strong><p>Экипировка и аксессуары для активной жизни</p></div></div>
-    <div class="footer-benefit"><span class="footer-benefit__number">02</span><div><strong>Удобный выбор</strong><p>Каталог с описаниями и характеристиками товаров</p></div></div>
-    <div class="footer-benefit"><span class="footer-benefit__number">03</span><div><strong>Простой заказ</strong><p>Оставьте заявку прямо на сайте</p></div></div>
-  </div>
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a href="index.html" class="footer-logo">SPORT<span>ZONE</span></a>
-      <p class="footer-brand__description">Магазин спортивных товаров для тех, кто выбирает движение, активность и новые цели. Подбирай экипировку и тренируйся с удовольствием.</p>
-      <a class="footer-brand__cta" href="catalog.html">Перейти в каталог <span aria-hidden="true">→</span></a>
+    <div class="footer-benefits">
+      <div class="footer-benefit"><span class="footer-benefit__number">01</span><div><strong>Всё для тренировок</strong><p>Экипировка и аксессуары для активной жизни</p></div></div>
+      <div class="footer-benefit"><span class="footer-benefit__number">02</span><div><strong>Удобный выбор</strong><p>Каталог с описаниями и характеристиками товаров</p></div></div>
+      <div class="footer-benefit"><span class="footer-benefit__number">03</span><div><strong>Простой заказ</strong><p>Оставьте заявку прямо на сайте</p></div></div>
     </div>
-    <div class="footer-column">
-      <h2>Каталог</h2>
-      <a href="catalog.html">Все товары</a>
-      <a href="product.html?id=shoes">Спортивная обувь</a>
-      <a href="product.html?id=equipment">Тренажёры и инвентарь</a>
-      <a href="product.html?id=clothes">Фитнес и йога</a>
-      <a href="product.html?id=shirt">Спортивная одежда</a>
-      <a href="product.html?id=fitball">Аксессуары</a>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">SPORT<span>ZONE</span></a>
+        <p class="footer-brand__description">Магазин спортивных товаров для тех, кто выбирает движение, активность и новые цели. Подбирай экипировку и тренируйся с удовольствием.</p>
+        <a class="footer-brand__cta" href="catalog.html">Перейти в каталог <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="footer-column">
+        <h2>Каталог</h2>
+        <a href="catalog.html">Все товары</a>
+        <a href="product.html?id=shoes">Спортивная обувь</a>
+        <a href="product.html?id=equipment">Тренажёры и инвентарь</a>
+        <a href="product.html?id=clothes">Фитнес и йога</a>
+        <a href="product.html?id=shirt">Спортивная одежда</a>
+        <a href="product.html?id=fitball">Аксессуары</a>
+      </div>
+      <div class="footer-column">
+        <h2>Покупателям</h2>
+        <a href="order.html">Оформить заказ</a>
+        <a href="contacts.html">Доставка и оплата</a>
+        <a href="contacts.html">Возврат и обмен</a>
+        <a href="contacts.html">Частые вопросы</a>
+        <a href="contacts.html">Обратная связь</a>
+      </div>
+      <div class="footer-column footer-contact">
+        <h2>Контакты</h2>
+        <span class="footer-contact__label">Телефон</span>
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+        <span class="footer-contact__label">Электронная почта</span>
+        <a href="mailto:sportzone@example.com">sportzone@example.com</a>
+        <span class="footer-contact__label">Время работы</span>
+        <p>Ежедневно, 09:00–20:00</p>
+        <a class="footer-contact__button" href="contacts.html">Связаться с нами</a>
+      </div>
     </div>
-    <div class="footer-column">
-      <h2>Покупателям</h2>
-      <a href="order.html">Оформить заказ</a>
-      <a href="contacts.html">Доставка и оплата</a>
-      <a href="contacts.html">Возврат и обмен</a>
-      <a href="contacts.html">Частые вопросы</a>
-      <a href="contacts.html">Обратная связь</a>
+    <div class="footer-bottom">
+      <span>© 2026 SPORTZONE. Все права защищены.</span>
+      <div class="footer-bottom__links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="contacts.html">Контакты</a></div>
     </div>
-    <div class="footer-column footer-contact">
-      <h2>Контакты</h2>
-      <span class="footer-contact__label">Телефон</span>
-      <a href="tel:+79991234567">+7 (999) 123-45-67</a>
-      <span class="footer-contact__label">Электронная почта</span>
-      <a href="mailto:sportzone@example.com">sportzone@example.com</a>
-      <span class="footer-contact__label">Время работы</span>
-      <p>Ежедневно, 09:00–20:00</p>
-      <a class="footer-contact__button" href="contacts.html">Связаться с нами</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 SPORTZONE. Все права защищены.</span>
-    <div class="footer-bottom__links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="contacts.html">Контакты</a></div>
-  </div>
-</footer>
+  </footer>
 
-<script>
-  const requestedProduct = new URLSearchParams(window.location.search).get("product");
-  const productSelect = document.getElementById("product");
-  if (requestedProduct && productSelect) {
-    const matchingOption = Array.from(productSelect.options).find(
-      (option) => option.value === requestedProduct
-    );
-    if (matchingOption) productSelect.value = requestedProduct;
-  }
-</script>
 </body>
 </html>
