@@ -287,7 +287,7 @@ function App() {
 
         <section className="favorites-section" id="favorites">
           <div className="section-heading"><div><span className="section-kicker">СОХРАНЁННОЕ</span><h2>Избранное</h2></div><span className="products-count">{favoriteProducts.length} товаров</span></div>
-          {favoriteProducts.length ? <div className="react-products">{favoriteProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} />)}</div> : <p className="empty-state">Здесь появятся товары, отмеченные сердечком.</p>}
+          {favoriteProducts.length ? <div className="react-products">{favoriteProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} rating={getRating(product.id)} onRate={rateProduct} />)}</div> : <p className="empty-state">Здесь появятся товары, отмеченные сердечком.</p>}
         </section>
 
         {recentProducts.length > 0 && <section className="recent-section"><div className="section-heading"><div><span className="section-kicker">ВЫ УЖЕ СМОТРЕЛИ</span><h2>Недавно просмотренные</h2></div></div><div className="recent-list">{recentProducts.map((product) => <button type="button" className="recent-item" key={product.id} onClick={() => setSelectedProduct(product)}><img src={product.image} alt="" loading="lazy" /><span>{product.name}</span><strong>{formatPrice(product.price)}</strong></button>)}</div></section>}
