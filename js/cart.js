@@ -29,10 +29,6 @@
     window.setTimeout(()=>{button.textContent=old;button.classList.remove("is-added");},1200);
   });
   document.addEventListener("DOMContentLoaded", () => {
-    const nav=document.querySelector(".site-nav__list");
-    if(nav && !nav.querySelector('[data-cart-link]')) {
-      const item=document.createElement("li"); item.innerHTML='<a href="order.html" class="site-nav__link" data-cart-link>Корзина <span class="cart-nav-count" data-cart-count>0</span></a>'; nav.append(item);
-    }
     document.querySelectorAll(".product-card").forEach(card=>{
       if(card.querySelector("[data-add-to-cart]")) return;
       const id=card.id; if(!products[id]) return;
