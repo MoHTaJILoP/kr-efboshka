@@ -144,16 +144,17 @@ function App() {
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   const addToCart = (product) => {
+    const existing = cart.find((item) => item.id === product.id);
+    if (existing && existing.quantity >= MAX_QUANTITY) {
+      setToast(`Максимальное количество — ${MAX_QUANTITY} шт.`);
+      return;
+    }
     setOrderSuccess("");
+    setToast(`«${product.name}» добавлен в корзину`);
     setCart((current) => {
-      const existing = current.find((item) => item.id === product.id);
-      if (existing && existing.quantity >= MAX_QUANTITY) {
-        setToast(`Максимальное количество — ${MAX_QUANTITY} шт.`);
-        return current;
-      }
-      setToast(`«${product.name}» добавлен в корзину`);
-      return existing
-        ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
+      const currentItem = current.find((item) => item.id === product.id);
+      return currentItem
+        ? current.map((item) => item.id === product.id ? { ...item, quantity: Math.min(MAX_QUANTITY, item.quantity + 1) } : item)
         : [...current, { ...product, quantity: 1 }];
     });
   };
