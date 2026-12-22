@@ -10,3 +10,31 @@ body{background:#f2f5f7!important;color:#17283f!important}h1,h2,h3,h4{color:#142
 .aside-info{border-color:rgba(24,169,153,.24)!important;background:linear-gradient(120deg,#e7f4f2,#fff 70%)!important}.aside-info h2{color:#14263d!important}
 .site-footer{width:100%!important;max-width:none!important;margin:76px 0 0!important;padding:0!important;background:#14263d!important;border-top:4px solid #18a999!important;text-align:left!important}.footer-main{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:52px 0 42px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:38px}.footer-logo{display:inline-block;margin-bottom:14px;color:#fff!important;font-size:27px;font-weight:950;letter-spacing:1px}.footer-logo span{color:#55d5c4}.footer-brand p,.footer-contact p{max-width:310px;color:#b9c9d6!important;font-size:14px;line-height:1.75}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}.footer-column h2{margin:0 0 6px;color:#fff!important;font-size:16px}.footer-column a{color:#c5d3de!important;font-size:14px}.footer-column a:hover{color:#55d5c4!important}.footer-bottom{min-height:66px;padding:16px max(24px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.13);color:#9fb2c2;font-size:13px}.footer-bottom a{color:#55d5c4!important}
 @media(max-width:900px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}@media(max-width:600px){.footer-main{width:calc(100% - 40px);grid-template-columns:1fr;gap:25px;padding:38px 0 30px}.footer-bottom{align-items:flex-start;flex-direction:column;padding:17px 20px}.site-footer{margin-top:48px!important}}
+
+
+/* Expanded SPORTZONE footer */
+.site-footer{margin-top:88px!important;background:#14263d!important;color:#d5e0e9!important;border-top:5px solid #18a999!important}
+.footer-benefits{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:30px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-benefit{display:flex;align-items:center;gap:15px;min-width:0}
+.footer-benefit__number{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(85,213,196,.55);border-radius:14px;color:#55d5c4;font-size:14px;font-weight:900}
+.footer-benefit strong{display:block;color:#fff;font-size:15px;margin-bottom:5px}
+.footer-benefit p{margin:0;color:#aebfce!important;font-size:12px;line-height:1.5}
+.footer-main{padding:48px 0 44px;grid-template-columns:1.45fr 1fr 1fr 1.2fr;gap:48px}
+.footer-brand__description{max-width:330px!important;margin:0 0 20px;color:#b9c9d6!important;font-size:14px;line-height:1.8}
+.footer-brand__cta{display:inline-flex;align-items:center;gap:12px;color:#55d5c4!important;font-size:14px;font-weight:800;text-decoration:none}
+.footer-brand__cta span{font-size:20px;transition:transform .2s ease}
+.footer-brand__cta:hover span{transform:translateX(4px)}
+.footer-column{gap:13px}
+.footer-column h2{margin-bottom:8px;font-size:16px;letter-spacing:.02em}
+.footer-column a{line-height:1.5;text-decoration:none;transition:color .2s ease}
+.footer-column a:hover{color:#55d5c4!important}
+.footer-contact__label{margin-top:3px;color:#8fa5b7;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.footer-contact p{margin:0}
+.footer-contact__button{display:inline-flex;margin-top:8px;padding:10px 15px;border:1px solid #55d5c4;border-radius:8px;color:#55d5c4!important;font-weight:800;text-decoration:none}
+.footer-contact__button:hover{background:#55d5c4;color:#14263d!important}
+.footer-bottom{min-height:72px;padding:17px max(24px,calc((100% - 1200px)/2));border-top:1px solid rgba(255,255,255,.14)}
+.footer-bottom__links{display:flex;flex-wrap:wrap;gap:22px}
+.footer-bottom__links a{color:#aebfce!important;text-decoration:none}
+.footer-bottom__links a:hover{color:#55d5c4!important}
+@media(max-width:900px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.footer-benefits{gap:15px}.footer-benefit{align-items:flex-start}}
+@media(max-width:600px){.site-footer{margin-top:54px!important}.footer-benefits{width:calc(100% - 40px);grid-template-columns:1fr;gap:20px;padding:25px 0}.footer-benefit{align-items:center}.footer-main{width:calc(100% - 40px);grid-template-columns:1fr;gap:30px;padding:34px 0}.footer-bottom{gap:13px}.footer-bottom__links{gap:16px}}
