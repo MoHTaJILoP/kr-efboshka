@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Отзывы покупателей о товарах SPORTZONE.">
+  <title>Отзывы — SPORTZONE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/theme-refresh.css">
+  <link rel="stylesheet" href="css/store-features.css">
+  <link rel="stylesheet" href="css/reviews-page.css">
+  <script src="js/reviews.js" defer></script>
+  <script src="js/store-features.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+          <li><a href="order.html" class="site-nav__link" data-cart-link>Корзина <span class="cart-nav-count" data-cart-count>0</span></a></li>
+          <li><a href="reviews.html" class="site-nav__link site-nav__link--active" aria-current="page">Отзывы</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="reviews-page">
+    <section class="reviews-hero">
+      <span class="reviews-kicker">МНЕНИЕ ПОКУПАТЕЛЕЙ</span>
+      <h1>Отзывы о SPORTZONE</h1>
+      <p>Читайте впечатления покупателей и делитесь своим опытом использования товаров.</p>
+    </section>
+    <div class="reviews-page-grid">
+      <section class="reviews-write">
+        <h2>Оставить отзыв</h2>
+        <form id="all-review-form">
+          <label>Товар<select name="product" id="review-product" required></select></label>
+          <label>Ваша оценка<select name="rating" required><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option><option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Плохо</option><option value="1">★☆☆☆☆ — Очень плохо</option></select></label>
+          <label>Ваше имя<input name="name" type="text" minlength="2" maxlength="50" placeholder="Как к вам обращаться" required></label>
+          <label>Ваш отзыв<textarea name="comment" rows="5" minlength="5" maxlength="600" placeholder="Расскажите о товаре..." required></textarea></label>
+          <p id="review-form-message" role="status"></p>
+          <button type="submit" class="button button--primary">Опубликовать отзыв</button>
+        </form>
+      </section>
+      <section class="reviews-feed">
+        <div class="reviews-feed-heading"><h2>Отзывы покупателей</h2><strong id="reviews-total">0 отзывов</strong></div>
+        <div id="all-reviews-list" aria-live="polite"><p>Загрузка отзывов...</p></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-bottom"><span>© 2026 SPORTZONE. Все права защищены.</span><div class="footer-bottom__links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="order.html">Корзина</a></div></div>
+  </footer>
+</body>
+</html>
