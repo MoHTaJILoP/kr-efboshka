@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/catalog-features.css">
   <link rel="stylesheet" href="css/catalog-filter-redesign.css">
   <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/theme-refresh.css">
 </head>
 <body>
 
@@ -53,6 +54,7 @@
             <option value="shoes">Обувь</option>
             <option value="equipment">Спортивный инвентарь</option>
             <option value="fitness">Товары для фитнеса</option>
+            <option value="clothing">Спортивная одежда</option>
           </select>
         </div>
 
@@ -159,16 +161,112 @@
             <a href="product.html?id=jump-rope" class="product-card__button">Подробнее</a>
           </article>
 
+          <article class="product-card" id="shirt" data-name="Футболка спортивная" data-category="clothing" data-price="1890">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900" alt="Спортивная футболка" loading="lazy"></picture>
+            <h3 class="product-card__title">Футболка спортивная</h3><p class="product-card__description">Лёгкая дышащая футболка для тренировок и повседневной активности</p>
+            <p class="product-card__price">1 890 ₽</p><a href="product.html?id=shirt" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="bottle" data-name="Бутылка для воды" data-category="equipment" data-price="690">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900" alt="Бутылка для воды" loading="lazy"></picture>
+            <h3 class="product-card__title">Бутылка для воды</h3><p class="product-card__description">Удобная бутылка, чтобы вода всегда была под рукой на тренировке</p>
+            <p class="product-card__price">690 ₽</p><a href="product.html?id=bottle" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="resistance-band" data-name="Набор фитнес-резинок" data-category="fitness" data-price="990">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=900" alt="Фитнес-резинки" loading="lazy"></picture>
+            <h3 class="product-card__title">Набор фитнес-резинок</h3><p class="product-card__description">Набор эластичных лент для разминки и силовых упражнений</p>
+            <p class="product-card__price">990 ₽</p><a href="product.html?id=resistance-band" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="gloves" data-name="Перчатки для фитнеса" data-category="equipment" data-price="1290">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900" alt="Перчатки для тренировок" loading="lazy"></picture>
+            <h3 class="product-card__title">Перчатки для фитнеса</h3><p class="product-card__description">Перчатки для комфортного хвата во время занятий с отягощениями</p>
+            <p class="product-card__price">1 290 ₽</p><a href="product.html?id=gloves" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="shaker" data-name="Спортивный шейкер" data-category="fitness" data-price="790">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=900" alt="Спортивный шейкер" loading="lazy"></picture>
+            <h3 class="product-card__title">Спортивный шейкер</h3><p class="product-card__description">Шейкер для приготовления напитков до и после тренировки</p>
+            <p class="product-card__price">790 ₽</p><a href="product.html?id=shaker" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="roller" data-name="Массажный ролик" data-category="fitness" data-price="1490">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=900" alt="Массажный ролик для фитнеса" loading="lazy"></picture>
+            <h3 class="product-card__title">Массажный ролик</h3><p class="product-card__description">Ролик для самомассажа и расслабления мышц после нагрузки</p>
+            <p class="product-card__price">1 490 ₽</p><a href="product.html?id=roller" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="basketball" data-name="Баскетбольный мяч" data-category="equipment" data-price="2290">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=900" alt="Баскетбольный мяч" loading="lazy"></picture>
+            <h3 class="product-card__title">Баскетбольный мяч</h3><p class="product-card__description">Мяч для игры на площадке и тренировок бросков</p>
+            <p class="product-card__price">2 290 ₽</p><a href="product.html?id=basketball" class="product-card__button">Подробнее</a>
+          </article>
+
+          <article class="product-card" id="shorts" data-name="Шорты спортивные" data-category="clothing" data-price="1590">
+            <button type="button" class="favorite-button" aria-label="Добавить в избранное" aria-pressed="false">♡</button>
+            <picture><img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=900" alt="Спортивные шорты" loading="lazy"></picture>
+            <h3 class="product-card__title">Шорты спортивные</h3><p class="product-card__description">Лёгкие шорты для бега, фитнеса и тренировок в зале</p>
+            <p class="product-card__price">1 590 ₽</p><a href="product.html?id=shorts" class="product-card__button">Подробнее</a>
+          </article>
+
         </div>
       </section>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 SPORTZONE. Все права защищены.</p>
+  <div class="footer-benefits">
+    <div class="footer-benefit"><span class="footer-benefit__number">01</span><div><strong>Всё для тренировок</strong><p>Экипировка и аксессуары для активной жизни</p></div></div>
+    <div class="footer-benefit"><span class="footer-benefit__number">02</span><div><strong>Удобный выбор</strong><p>Каталог с описаниями и характеристиками товаров</p></div></div>
+    <div class="footer-benefit"><span class="footer-benefit__number">03</span><div><strong>Простой заказ</strong><p>Оставьте заявку прямо на сайте</p></div></div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">SPORT<span>ZONE</span></a>
+      <p class="footer-brand__description">Магазин спортивных товаров для тех, кто выбирает движение, активность и новые цели. Подбирай экипировку и тренируйся с удовольствием.</p>
+      <a class="footer-brand__cta" href="catalog.html">Перейти в каталог <span aria-hidden="true">→</span></a>
     </div>
-  </footer>
+    <div class="footer-column">
+      <h2>Каталог</h2>
+      <a href="catalog.html">Все товары</a>
+      <a href="product.html?id=shoes">Спортивная обувь</a>
+      <a href="product.html?id=equipment">Тренажёры и инвентарь</a>
+      <a href="product.html?id=clothes">Фитнес и йога</a>
+      <a href="product.html?id=shirt">Спортивная одежда</a>
+      <a href="product.html?id=fitball">Аксессуары</a>
+    </div>
+    <div class="footer-column">
+      <h2>Покупателям</h2>
+      <a href="order.html">Оформить заказ</a>
+      <a href="contacts.html">Доставка и оплата</a>
+      <a href="contacts.html">Возврат и обмен</a>
+      <a href="contacts.html">Частые вопросы</a>
+      <a href="contacts.html">Обратная связь</a>
+    </div>
+    <div class="footer-column footer-contact">
+      <h2>Контакты</h2>
+      <span class="footer-contact__label">Телефон</span>
+      <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+      <span class="footer-contact__label">Электронная почта</span>
+      <a href="mailto:sportzone@example.com">sportzone@example.com</a>
+      <span class="footer-contact__label">Время работы</span>
+      <p>Ежедневно, 09:00–20:00</p>
+      <a class="footer-contact__button" href="contacts.html">Связаться с нами</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SPORTZONE. Все права защищены.</span>
+    <div class="footer-bottom__links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="contacts.html">Контакты</a></div>
+  </div>
+</footer>
 
 </body>
 </html>
