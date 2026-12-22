@@ -26,6 +26,10 @@ function readStorage(key, fallback, validate) {
   }
 }
 
+function getCartItemKey(item) {
+  return `${item.id}::${item.variant || ""}`;
+}
+
 function readCart(value) {
   if (!Array.isArray(value)) return [];
   const quantities = new Map();
@@ -33,15 +37,18 @@ function readCart(value) {
   value.forEach((item) => {
     const id = Number(item?.id);
     const quantity = Number(item?.quantity);
+    const variant = typeof item?.variant === "string" ? item.variant.slice(0, 40) : "";
+    const key = `${id}::${variant}`;
     if (productById.has(id) && Number.isInteger(quantity) && quantity > 0) {
-      quantities.set(id, Math.min(MAX_QUANTITY, (quantities.get(id) || 0) + quantity));
+      quantities.set(key, Math.min(MAX_QUANTITY, (quantities.get(key) || 0) + quantity));
     }
   });
 
-  return [...quantities].map(([id, quantity]) => ({
-    ...productById.get(id),
-    quantity
-  }));
+  return [...quantities].map(([key, quantity]) => {
+    const [id, ...variantParts] = key.split("::");
+    const variant = variantParts.join("::");
+    return { ...productById.get(Number(id)), ...(variant ? { variant } : {}), quantity };
+  });
 }
 
 function readIds(value) {
@@ -267,43 +274,69 @@ function ReviewsHub({ products, reviews, onAddReview }) {
   );
 }
 
-function ShoeSizeCalculator() {
-  const [footLength, setFootLength] = useState("25");
+function GearBuilder({ products, onAddBundle }) {
+  const shoes = products.filter((product) => product.category === "Обувь");
+  const shirts = products.filter((product) => product.category === "Одежда");
+  const [shoeId, setShoeId] = useState(String(shoes[0]?.id ?? ""));
+  const [shirtId, setShirtId] = useState(String(shirts[0]?.id ?? ""));
+  const [shoeSize, setShoeSize] = useState("42");
+  const [shirtSize, setShirtSize] = useState("M");
 
-  const length = Number(footLength);
-  const isValid = footLength.trim() !== "" && Number.isFinite(length) && length >= 18 && length <= 33;
-  const euSize = isValid ? Math.round((length + 1.5) * 1.5) : null;
+  const selectedShoe = shoes.find((product) => product.id === Number(shoeId));
+  const selectedShirt = shirts.find((product) => product.id === Number(shirtId));
 
   return (
-    <section className="size-calculator" aria-label="Калькулятор размера обуви">
-      <div className="size-calculator-copy">
-        <span className="section-kicker">ПОДБОР ОБУВИ</span>
-        <h3>Не знаете свой размер?</h3>
-        <p>Измерьте стопу от пятки до кончика самого длинного пальца и укажите длину в сантиметрах.</p>
+    <section className="gear-builder" aria-label="Конструктор спортивной экипировки">
+      <div className="gear-builder-heading">
+        <span className="section-kicker">СОБЕРИ СВОЙ КОМПЛЕКТ</span>
+        <h3>Конструктор экипировки</h3>
+        <p>Выберите обувь и футболку, укажите размеры — мы добавим весь комплект в корзину.</p>
       </div>
-      <div className="size-calculator-controls">
-        <label htmlFor="foot-length">Длина стопы, см</label>
-        <input
-          id="foot-length"
-          type="number"
-          min="18"
-          max="33"
-          step="0.1"
-          inputMode="decimal"
-          placeholder="Например, 25"
-          value={footLength}
-          onChange={(event) => setFootLength(event.target.value)}
-        />
-        {isValid ? (
-          <div className="size-result" aria-live="polite">
-            <span>Ваш ориентировочный размер</span>
-            <strong>EU {euSize}</strong>
+      <div className="gear-builder-grid">
+        <div className="gear-choice">
+          <span className="gear-choice-number">01</span>
+          <div>
+            <h4>Обувь</h4>
+            <label>Модель
+              <select value={shoeId} onChange={(event) => setShoeId(event.target.value)}>
+                {shoes.map((product) => <option key={product.id} value={product.id}>{product.name} — {formatPrice(product.price)}</option>)}
+              </select>
+            </label>
+            <label>Размер EU
+              <select value={shoeSize} onChange={(event) => setShoeSize(event.target.value)}>
+                {[36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46].map((size) => <option key={size} value={size}>{size}</option>)}
+              </select>
+            </label>
           </div>
-        ) : (
-          <p className="size-error" role="status">Введите длину стопы от 18 до 33 см.</p>
-        )}
+        </div>
+        <div className="gear-choice">
+          <span className="gear-choice-number">02</span>
+          <div>
+            <h4>Футболка</h4>
+            <label>Модель
+              <select value={shirtId} onChange={(event) => setShirtId(event.target.value)}>
+                {shirts.map((product) => <option key={product.id} value={product.id}>{product.name} — {formatPrice(product.price)}</option>)}
+              </select>
+            </label>
+            <label>Размер одежды
+              <select value={shirtSize} onChange={(event) => setShirtSize(event.target.value)}>
+                {["XS", "S", "M", "L", "XL", "XXL"].map((size) => <option key={size} value={size}>{size}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
       </div>
-      <p className="size-calculator-note">Результат ориентировочный: размерная сетка может отличаться в зависимости от производителя и модели обуви.</p>
+      <div className="gear-builder-bottom">
+        <div className="gear-builder-total">
+          <span>Стоимость комплекта</span>
+          <strong>{formatPrice((selectedShoe?.price || 0) + (selectedShirt?.price || 0))}</strong>
+        </div>
+        <button type="button" className="primary-button" disabled={!selectedShoe || !selectedShirt} onClick={() => onAddBundle([
+          { product: selectedShoe, variant: `Размер EU ${shoeSize}` },
+          { product: selectedShirt, variant: `Размер ${shirtSize}` }
+        ])}>Добавить комплект в корзину</button>
+      </div>
+      <p className="gear-builder-note">Размеры сохранятся в корзине вместе с выбранными товарами. Перед подтверждением заказа можно изменить количество или удалить позицию.</p>
     </section>
   );
 }
@@ -398,8 +431,9 @@ function App() {
     : 0;
   const finalPrice = Math.max(0, totalPrice - discount);
 
-  const addToCart = (product) => {
-    const existing = cart.find((item) => item.id === product.id);
+  const addToCart = (product, variant = "") => {
+    const key = getCartItemKey({ id: product.id, variant });
+    const existing = cart.find((item) => getCartItemKey(item) === key);
     if (existing && existing.quantity >= MAX_QUANTITY) {
       setToast(`Максимальное количество — ${MAX_QUANTITY} шт.`);
       return;
@@ -407,22 +441,40 @@ function App() {
     setOrderSuccess("");
     setToast(`«${product.name}» добавлен в корзину`);
     setCart((current) => {
-      const currentItem = current.find((item) => item.id === product.id);
+      const currentItem = current.find((item) => getCartItemKey(item) === key);
       return currentItem
-        ? current.map((item) => item.id === product.id ? { ...item, quantity: Math.min(MAX_QUANTITY, item.quantity + 1) } : item)
-        : [...current, { ...product, quantity: 1 }];
+        ? current.map((item) => getCartItemKey(item) === key ? { ...item, quantity: Math.min(MAX_QUANTITY, item.quantity + 1) } : item)
+        : [...current, { ...product, ...(variant ? { variant } : {}), quantity: 1 }];
     });
   };
 
-  const changeQuantity = (id, delta) => {
+  const addBundleToCart = (items) => {
+    setOrderSuccess("");
+    setCart((current) => {
+      const next = [...current];
+      items.forEach(({ product, variant }) => {
+        const key = getCartItemKey({ id: product.id, variant });
+        const index = next.findIndex((item) => getCartItemKey(item) === key);
+        if (index >= 0) {
+          next[index] = { ...next[index], quantity: Math.min(MAX_QUANTITY, next[index].quantity + 1) };
+        } else {
+          next.push({ ...product, variant, quantity: 1 });
+        }
+      });
+      return next;
+    });
+    setToast("Комплект добавлен в корзину");
+  };
+
+  const changeQuantity = (key, delta) => {
     setOrderSuccess("");
     setCart((current) => current
-      .map((item) => item.id === id ? { ...item, quantity: Math.max(0, Math.min(MAX_QUANTITY, item.quantity + delta)) } : item)
+      .map((item) => getCartItemKey(item) === key ? { ...item, quantity: Math.max(0, Math.min(MAX_QUANTITY, item.quantity + delta)) } : item)
       .filter((item) => item.quantity > 0));
   };
 
-  const removeFromCart = (id) => {
-    const nextCart = cart.filter((item) => item.id !== id);
+  const removeFromCart = (key) => {
+    const nextCart = cart.filter((item) => getCartItemKey(item) !== key);
     setOrderSuccess("");
     setCart(nextCart);
     if (!nextCart.length) {
@@ -552,7 +604,7 @@ function App() {
             <label><span className="sr-only">Категория</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
             <label><span className="sr-only">Сортировка</span><select value={sorting} onChange={(event) => setSorting(event.target.value)}><option value="default">Сначала популярные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name-asc">По названию: А—Я</option><option value="name-desc">По названию: Я—А</option></select></label>
           </div>
-          <ShoeSizeCalculator />
+          <GearBuilder products={products} onAddBundle={addBundleToCart} />
           <div className="catalog-extra-controls">
             <label className="favorites-filter"><input type="checkbox" checked={favoritesOnly} onChange={(event) => setFavoritesOnly(event.target.checked)} /> Только избранное</label>
             <button type="button" className="text-button" onClick={resetFilters}>Сбросить фильтры</button>
@@ -571,7 +623,7 @@ function App() {
 
         <section className="cart-section" id="cart">
           <div className="section-heading"><div><span className="section-kicker">ВАШ ВЫБОР</span><h2>Корзина</h2></div><span className="products-count">{totalQuantity} шт.</span></div>
-          {!cart.length ? <p className="empty-state">Корзина пока пуста. Добавьте товары из каталога.</p> : <div className="cart-list">{cart.map((item) => <div className="cart-item" key={item.id}><img src={item.image} alt="" loading="lazy" /><div className="cart-item-info"><h3>{item.name}</h3><p>{formatPrice(item.price)} за штуку</p><strong>{formatPrice(item.price * item.quantity)}</strong></div><div className="cart-item-controls"><button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label={`Уменьшить количество: ${item.name}`}>−</button><output aria-label="Количество">{item.quantity}</output><button type="button" onClick={() => changeQuantity(item.id, 1)} disabled={item.quantity >= MAX_QUANTITY} aria-label={`Увеличить количество: ${item.name}`}>+</button><button type="button" className="cart-remove" onClick={() => removeFromCart(item.id)}>Удалить</button></div></div>)}</div>}
+          {!cart.length ? <p className="empty-state">Корзина пока пуста. Добавьте товары из каталога.</p> : <div className="cart-list">{cart.map((item) => <div className="cart-item" key={getCartItemKey(item)}><img src={item.image} alt="" loading="lazy" /><div className="cart-item-info"><h3>{item.name}</h3>{item.variant && <p className="cart-item-variant">{item.variant}</p>}<p>{formatPrice(item.price)} за штуку</p><strong>{formatPrice(item.price * item.quantity)}</strong></div><div className="cart-item-controls"><button type="button" onClick={() => changeQuantity(getCartItemKey(item), -1)} aria-label={`Уменьшить количество: ${item.name}`}>−</button><output aria-label="Количество">{item.quantity}</output><button type="button" onClick={() => changeQuantity(getCartItemKey(item), 1)} disabled={item.quantity >= MAX_QUANTITY} aria-label={`Увеличить количество: ${item.name}`}>+</button><button type="button" className="cart-remove" onClick={() => removeFromCart(getCartItemKey(item))}>Удалить</button></div></div>)}</div>}
           <div className="promo-box">
             <label htmlFor="promo-code">Промокод</label>
             <div className="promo-controls">
