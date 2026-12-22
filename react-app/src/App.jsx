@@ -6,6 +6,12 @@ const CART_KEY = "sportzone-cart-react";
 const FAVORITES_KEY = "sportzone-favorites-react";
 const RECENT_KEY = "sportzone-recent-react";
 const RATINGS_KEY = "sportzone-ratings-react";
+const PROMO_CODES = {
+  SPORT10: { type: "percent", value: 10, label: "Скидка 10%" },
+  START15: { type: "percent", value: 15, min: 5000, label: "Скидка 15% от 5 000 ₽" },
+  FIT500: { type: "fixed", value: 500, min: 3000, label: "Скидка 500 ₽ от 3 000 ₽" }
+};
+const SALE_DEADLINE = new Date("2027-01-01T00:00:00").getTime();
 const MAX_QUANTITY = 99;
 const productById = new Map(products.map((product) => [product.id, product]));
 
@@ -56,6 +62,43 @@ function readRatings(value) {
 
 function formatPrice(price) {
   return `${Number(price || 0).toLocaleString("ru-RU")} ₽`;
+}
+
+function formatCountdown(milliseconds) {
+  const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60
+  };
+}
+
+function SaleCountdown() {
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const remaining = SALE_DEADLINE - now;
+  const time = formatCountdown(remaining);
+
+  return (
+    <section className={`sale-banner ${remaining <= 0 ? "sale-ended" : ""}`} aria-label="Обратный отсчёт акции">
+      <div className="sale-copy">
+        <span className="section-kicker">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</span>
+        <h2>{remaining > 0 ? "Зимняя распродажа" : "Акция завершена"}</h2>
+        <p>{remaining > 0 ? "Успейте выбрать спортивные товары по специальным ценам до конца года." : "Следите за обновлениями — скоро появятся новые предложения."}</p>
+      </div>
+      {remaining > 0 && <div className="countdown" aria-label={`До окончания акции: ${time.days} дней, ${time.hours} часов, ${time.minutes} минут, ${time.seconds} секунд`}>
+        {[[ "дн.", time.days ], [ "час.", time.hours ], [ "мин.", time.minutes ], [ "сек.", time.seconds ]].map(([label, value]) => (
+          <div className="countdown-unit" key={label}><strong>{String(value).padStart(2, "0")}</strong><span>{label}</span></div>
+        ))}
+      </div>}
+    </section>
+  );
 }
 
 function ProductRating({ rating, onRate, productName }) {
@@ -113,6 +156,9 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [toast, setToast] = useState("");
   const [orderSuccess, setOrderSuccess] = useState("");
+  const [promoInput, setPromoInput] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState("");
+  const [promoMessage, setPromoMessage] = useState("");
 
   useEffect(() => {
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { setToast("Не удалось сохранить корзину в этом браузере."); }
@@ -176,6 +222,12 @@ function App() {
   const recentProducts = recentIds.map((id) => productById.get(id)).filter(Boolean);
   const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const activePromo = appliedPromo ? PROMO_CODES[appliedPromo] : null;
+  const promoEligible = Boolean(activePromo && totalPrice >= (activePromo.min || 0));
+  const discount = promoEligible
+    ? activePromo.type === "percent" ? Math.round(totalPrice * activePromo.value / 100) : activePromo.value
+    : 0;
+  const finalPrice = Math.max(0, totalPrice - discount);
 
   const addToCart = (product) => {
     const existing = cart.find((item) => item.id === product.id);
@@ -206,9 +258,40 @@ function App() {
     setToast("Товар удалён из корзины");
   };
 
+  const applyPromo = () => {
+    const code = promoInput.trim().toUpperCase();
+    const promo = PROMO_CODES[code];
+    if (!code) {
+      setPromoMessage("Введите промокод.");
+      return;
+    }
+    if (!promo) {
+      setAppliedPromo("");
+      setPromoMessage("Такого промокода нет. Проверьте написание.");
+      return;
+    }
+    if (totalPrice < (promo.min || 0)) {
+      setPromoMessage(`Для промокода ${code} сумма заказа должна быть не менее ${formatPrice(promo.min)}.`);
+      return;
+    }
+    setAppliedPromo(code);
+    setPromoInput(code);
+    setPromoMessage(`Промокод ${code} применён: ${promo.label.toLowerCase()}.`);
+    setToast("Промокод успешно применён");
+  };
+
+  const removePromo = () => {
+    setAppliedPromo("");
+    setPromoInput("");
+    setPromoMessage("Промокод отменён.");
+  };
+
   const clearCart = () => {
     if (!cart.length) return;
     setCart([]);
+    setAppliedPromo("");
+    setPromoInput("");
+    setPromoMessage("");
     setOrderSuccess("");
     setToast("Корзина очищена");
   };
@@ -244,8 +327,11 @@ function App() {
     if (!cart.length) return;
     const formData = new FormData(event.currentTarget);
     const customerName = String(formData.get("customerName") || "").trim();
-    setOrderSuccess(`Спасибо, ${customerName}! Заказ на сумму ${formatPrice(totalPrice)} успешно оформлен. Это демонстрационный заказ — оплата не производится.`);
+    setOrderSuccess(`Спасибо, ${customerName}! Заказ на сумму ${formatPrice(finalPrice)} успешно оформлен${discount ? ` (скидка ${formatPrice(discount)} по промокоду ${appliedPromo})` : ""}. Это демонстрационный заказ — оплата не производится.`);
     setCart([]);
+    setAppliedPromo("");
+    setPromoInput("");
+    setPromoMessage("");
     event.currentTarget.reset();
     setToast("Заказ успешно оформлен");
   };
@@ -267,6 +353,8 @@ function App() {
           <p>Подбирайте экипировку для тренировок, сохраняйте понравившиеся товары и оформляйте заказ в несколько шагов.</p>
           <a className="welcome-link" href="#catalog">Перейти к каталогу <span aria-hidden="true">↓</span></a>
         </section>
+
+        <SaleCountdown />
 
         <section className="react-catalog" id="catalog">
           <div className="section-heading">
@@ -295,7 +383,17 @@ function App() {
         <section className="cart-section" id="cart">
           <div className="section-heading"><div><span className="section-kicker">ВАШ ВЫБОР</span><h2>Корзина</h2></div><span className="products-count">{totalQuantity} шт.</span></div>
           {!cart.length ? <p className="empty-state">Корзина пока пуста. Добавьте товары из каталога.</p> : <div className="cart-list">{cart.map((item) => <div className="cart-item" key={item.id}><img src={item.image} alt="" loading="lazy" /><div className="cart-item-info"><h3>{item.name}</h3><p>{formatPrice(item.price)} за штуку</p><strong>{formatPrice(item.price * item.quantity)}</strong></div><div className="cart-item-controls"><button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label={`Уменьшить количество: ${item.name}`}>−</button><output aria-label="Количество">{item.quantity}</output><button type="button" onClick={() => changeQuantity(item.id, 1)} disabled={item.quantity >= MAX_QUANTITY} aria-label={`Увеличить количество: ${item.name}`}>+</button><button type="button" className="cart-remove" onClick={() => removeFromCart(item.id)}>Удалить</button></div></div>)}</div>}
-          <div className="cart-total"><span>Итого</span><strong>{formatPrice(totalPrice)}</strong></div>
+          <div className="promo-box">
+            <label htmlFor="promo-code">Промокод</label>
+            <div className="promo-controls">
+              <input id="promo-code" type="text" value={promoInput} onChange={(event) => setPromoInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); applyPromo(); } }} placeholder="Введите промокод" maxLength={20} disabled={!cart.length || Boolean(appliedPromo)} />
+              {appliedPromo ? <button type="button" className="promo-apply promo-remove" onClick={removePromo}>Убрать</button> : <button type="button" className="promo-apply" onClick={applyPromo} disabled={!cart.length}>Применить</button>}
+            </div>
+            <p className="promo-hint">Доступные коды: <strong>SPORT10</strong> — 10%; <strong>START15</strong> — 15% от 5 000 ₽; <strong>FIT500</strong> — 500 ₽ от 3 000 ₽.</p>
+            {promoMessage && <p className={`promo-message ${appliedPromo && promoEligible ? "promo-success" : ""}`} role="status">{promoMessage}</p>}
+          </div>
+          {discount > 0 && <div className="discount-row"><span>Скидка ({appliedPromo})</span><strong>−{formatPrice(discount)}</strong></div>}
+          <div className="cart-total"><span>Итого к оплате</span><strong>{formatPrice(finalPrice)}</strong></div>
           <button type="button" className="cart-clear" onClick={clearCart} disabled={!cart.length}>Очистить корзину</button>
         </section>
 
@@ -307,7 +405,7 @@ function App() {
             <label>Телефон<input type="tel" name="phone" placeholder="+7 900 000-00-00" autoComplete="tel" pattern="[+]?[0-9\s()-]{10,}" title="Введите телефон: не менее 10 цифр" required /></label>
             <label>Электронная почта<input type="email" name="email" placeholder="example@mail.ru" autoComplete="email" maxLength="120" required /></label>
             <label>Адрес доставки<textarea name="address" placeholder="Город, улица, дом, квартира" autoComplete="street-address" rows="3" minLength="5" maxLength="250" required /></label>
-            <div className="checkout-total"><span>К оплате</span><strong>{formatPrice(totalPrice)}</strong></div>
+            <div className="checkout-total"><span>К оплате{discount > 0 ? ` (скидка ${formatPrice(discount)})` : ""}</span><strong>{formatPrice(finalPrice)}</strong></div>
             <p className="demo-note">Демонстрационное оформление: реальные платежи и доставка не выполняются.</p>
             <button type="submit" className="checkout-button">Подтвердить заказ</button>
           </form>}
