@@ -126,6 +126,31 @@ function SaleCountdown() {
   );
 }
 
+function PromoOffers({ onChoosePromo }) {
+  const offers = [
+    { code: "SPORT10", title: "Скидка 10%", detail: "На весь ассортимент", note: "Без минимальной суммы" },
+    { code: "START15", title: "Скидка 15%", detail: "При заказе от 5 000 ₽", note: "Для крупных покупок" },
+    { code: "FIT500", title: "Минус 500 ₽", detail: "При заказе от 3 000 ₽", note: "Фиксированная скидка" }
+  ];
+  return (
+    <section className="promo-offers" aria-label="Промокоды SPORTZONE">
+      <div className="section-heading"><div><span className="section-kicker">ВЫГОДНЫЕ ПОКУПКИ</span><h2>Акции и промокоды</h2></div><span className="products-count">3 предложения</span></div>
+      <div className="promo-offers-grid">
+        {offers.map((offer) => (
+          <article className="promo-offer-card" key={offer.code}>
+            <span className="promo-offer-label">ПРОМОКОД</span>
+            <strong className="promo-offer-value">{offer.title}</strong>
+            <span className="promo-offer-detail">{offer.detail}</span>
+            <span className="promo-offer-note">{offer.note}</span>
+            <button type="button" className="promo-offer-code" onClick={() => onChoosePromo(offer.code)}>{offer.code} <span>Выбрать код →</span></button>
+          </article>
+        ))}
+      </div>
+      <p className="promo-offers-footnote">Выберите предложение — код автоматически появится в поле промокода в корзине. Скидки не суммируются.</p>
+    </section>
+  );
+}
+
 function ProductRating({ rating, onRate, productName }) {
   const average = rating.count ? rating.total / rating.count : 0;
   return (
@@ -531,6 +556,12 @@ function App() {
     setToast("Товар удалён из корзины");
   };
 
+  const choosePromo = (code) => {
+    setPromoInput(code);
+    setPromoMessage("Промокод выбран. Нажмите «Применить» в корзине.");
+    document.getElementById("cart")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const applyPromo = () => {
     const code = promoInput.trim().toUpperCase();
     const promo = PROMO_CODES[code];
@@ -639,6 +670,7 @@ function App() {
         </section>
 
         <SaleCountdown />
+        <PromoOffers onChoosePromo={choosePromo} />
 
         <section className="react-catalog" id="catalog">
           <div className="section-heading">
