@@ -274,6 +274,36 @@ function ReviewsHub({ products, reviews, onAddReview }) {
   );
 }
 
+function SizeCalculator() {
+  const [footLength, setFootLength] = useState("26");
+  const length = Number(footLength);
+  const isValid = footLength !== "" && Number.isFinite(length) && length >= 18 && length <= 33;
+  const euSize = isValid ? Math.round((length + 1.5) * 1.5) : null;
+
+  return (
+    <section className="size-calculator" aria-label="Калькулятор размера обуви">
+      <div className="size-calculator-copy">
+        <span className="section-kicker">ПОДБОР РАЗМЕРА</span>
+        <h3>Калькулятор размера обуви</h3>
+        <p>Измерьте стопу от пятки до кончика самого длинного пальца и укажите длину в сантиметрах. Мы подскажем примерный европейский размер.</p>
+      </div>
+      <div className="size-calculator-controls">
+        <label htmlFor="foot-length">Длина стопы, см</label>
+        <input id="foot-length" type="number" min="18" max="33" step="0.1" value={footLength} onChange={(event) => setFootLength(event.target.value)} placeholder="Например, 26" />
+        {isValid ? (
+          <div className="size-result" aria-live="polite">
+            <span>Рекомендуемый размер EU</span>
+            <strong>{euSize}</strong>
+          </div>
+        ) : (
+          <p className="size-error" role="status">Введите длину стопы от 18 до 33 см.</p>
+        )}
+      </div>
+      <p className="size-calculator-note">Результат ориентировочный: посадка зависит от модели и производителя. Для точного выбора сверяйтесь с таблицей размеров конкретного бренда.</p>
+    </section>
+  );
+}
+
 function GearBuilder({ products, onAddBundle }) {
   const shoes = products.filter((product) => product.category === "Обувь");
   const shirts = products.filter((product) => product.category === "Одежда");
@@ -607,6 +637,7 @@ function App() {
             <label><span className="sr-only">Категория</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
             <label><span className="sr-only">Сортировка</span><select value={sorting} onChange={(event) => setSorting(event.target.value)}><option value="default">Сначала популярные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name-asc">По названию: А—Я</option><option value="name-desc">По названию: Я—А</option></select></label>
           </div>
+          <SizeCalculator />
           <GearBuilder products={products} onAddBundle={addBundleToCart} />
           <div className="catalog-extra-controls">
             <label className="favorites-filter"><input type="checkbox" checked={favoritesOnly} onChange={(event) => setFavoritesOnly(event.target.checked)} /> Только избранное</label>
