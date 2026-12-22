@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="css/catalog-filter-redesign.css">
   <script src="js/cart.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/catalog-sales.js" defer></script>
   <link rel="stylesheet" href="css/theme-refresh.css">
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/store-features.css">
+  <link rel="stylesheet" href="css/catalog-sales.css">
 </head>
 <body>
 
@@ -38,6 +40,38 @@
         <h1>Каталог спортивных товаров</h1>
         <p>Выбирайте качественные товары для тренировок, фитнеса и активного образа жизни.</p>
       </div>
+    </section>
+
+
+    <section class="catalog-tools container" aria-label="Подбор размера и акции">
+      <div class="shoe-calculator" id="shoe-calculator">
+        <div class="catalog-tools__intro">
+          <span class="catalog-tools__eyebrow">ПОДБОР РАЗМЕРА</span>
+          <h2>Калькулятор размера обуви</h2>
+          <p>Измерьте стопу от пятки до кончика самого длинного пальца и введите длину в сантиметрах.</p>
+        </div>
+        <div class="shoe-calculator__form">
+          <label for="foot-length">Длина стопы, см</label>
+          <input id="foot-length" type="number" min="18" max="33" step="0.1" value="26" placeholder="Например, 26">
+          <div class="shoe-calculator__result" aria-live="polite">
+            <span>Ваш ориентировочный размер EU</span>
+            <strong id="shoe-size-result">41</strong>
+          </div>
+          <p class="shoe-calculator__hint" id="shoe-size-hint">Результат приблизительный. У разных производителей размерная сетка может отличаться.</p>
+        </div>
+      </div>
+      <section class="catalog-promotions" aria-labelledby="catalog-promotions-title">
+        <div class="catalog-promotions__heading">
+          <div><span class="catalog-tools__eyebrow">ВЫГОДНЫЕ ПОКУПКИ</span><h2 id="catalog-promotions-title">Акции и промокоды</h2></div>
+          <span class="catalog-promotions__tag">SPORTZONE</span>
+        </div>
+        <div class="catalog-promotions__grid">
+          <article class="catalog-promo-card"><span class="catalog-promo-card__label">НА ВСЁ</span><strong>−10%</strong><p>Скидка на весь ассортимент без минимальной суммы заказа.</p><button type="button" class="catalog-promo-card__code" data-promo-copy="SPORT10">SPORT10 <span>Скопировать код</span></button></article>
+          <article class="catalog-promo-card catalog-promo-card--featured"><span class="catalog-promo-card__label">ДЛЯ БОЛЬШИХ ПОКУПОК</span><strong>−15%</strong><p>Скидка при заказе от 5 000 ₽.</p><button type="button" class="catalog-promo-card__code" data-promo-copy="START15">START15 <span>Скопировать код</span></button></article>
+          <article class="catalog-promo-card"><span class="catalog-promo-card__label">ФИКСИРОВАННАЯ СКИДКА</span><strong>−500 ₽</strong><p>Скидка при заказе от 3 000 ₽.</p><button type="button" class="catalog-promo-card__code" data-promo-copy="FIT500">FIT500 <span>Скопировать код</span></button></article>
+        </div>
+        <p class="catalog-promotions__notice" id="promo-copy-status" role="status">Нажмите на промокод, чтобы скопировать его.</p>
+      </section>
     </section>
 
     <section class="catalog-layout">
