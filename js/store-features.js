@@ -5,9 +5,9 @@
     const nav=document.querySelector(".site-nav__list");
     if(nav){
       const li=document.createElement("li");li.innerHTML='<a class="site-nav__link" href="account.html">Личный кабинет</a>';nav.append(li);
-      const theme=document.createElement("button");theme.type="button";theme.className="theme-toggle";theme.id="theme-toggle";theme.textContent="Тёмная тема";nav.parentElement.append(theme);
+      const theme=document.createElement("button");theme.type="button";theme.className="theme-toggle";theme.id="theme-toggle";theme.textContent="";theme.setAttribute("aria-label","Переключить тему");theme.setAttribute("title","Переключить тему");document.body.append(theme);
     }
-    const applyTheme=theme=>{document.documentElement.dataset.theme=theme;const b=document.getElementById("theme-toggle");if(b)b.textContent=theme==="dark"?"Светлая тема":"Тёмная тема";};
+    const applyTheme=theme=>{document.documentElement.dataset.theme=theme;const b=document.getElementById("theme-toggle");if(b){b.textContent=theme==="dark"?"☀":"☾";b.setAttribute("aria-label",theme==="dark"?"Включить светлую тему":"Включить тёмную тему");b.setAttribute("title",theme==="dark"?"Светлая тема":"Тёмная тема");}};
     applyTheme(localStorage.getItem("sportzone-theme")||"light");
     document.getElementById("theme-toggle")?.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem("sportzone-theme",next);applyTheme(next);});
     document.querySelectorAll(".product-card").forEach(card=>{if(!card.id)return;
