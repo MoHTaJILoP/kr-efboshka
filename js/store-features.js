@@ -10,7 +10,7 @@
     const applyTheme=theme=>{document.documentElement.dataset.theme=theme;const b=document.getElementById("theme-toggle");if(b)b.textContent=theme==="dark"?"Светлая тема":"Тёмная тема";};
     applyTheme(localStorage.getItem("sportzone-theme")||"light");
     document.getElementById("theme-toggle")?.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem("sportzone-theme",next);applyTheme(next);});
-    document.querySelectorAll(".product-card").forEach(card=>{
+    document.querySelectorAll(".product-card").forEach(card=>{if(!card.id)return;
       if(!card.querySelector(".compare-toggle")){const b=document.createElement("button");b.type="button";b.className="compare-toggle";b.textContent="Сравнить";b.dataset.compare=card.id;card.append(b);}
     });
     const compareKey="sportzone-compare";
