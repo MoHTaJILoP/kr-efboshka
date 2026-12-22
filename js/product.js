@@ -90,8 +90,12 @@ product.characteristics.forEach(([name, value]) => {
   characteristics.append(row);
 });
 
-const orderLink = document.querySelector(".product-details__info .product-card__button");
-if (orderLink) {
-  orderLink.href = `order.html?product=${encodeURIComponent(productId)}`;
+const addButton = document.getElementById("add-product-to-cart");
+if (addButton) {
+  addButton.addEventListener("click", () => {
+    window.SportzoneCart?.add(productId);
+    addButton.textContent = "Добавлено в корзину ✓";
+    addButton.classList.add("is-added");
+  });
 }
 }
