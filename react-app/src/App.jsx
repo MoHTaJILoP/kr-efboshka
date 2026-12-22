@@ -6,6 +6,7 @@ const CART_KEY = "sportzone-cart-react";
 const FAVORITES_KEY = "sportzone-favorites-react";
 const RECENT_KEY = "sportzone-recent-react";
 const RATINGS_KEY = "sportzone-ratings-react";
+const REVIEWS_KEY = "sportzone-reviews-react";
 const PROMO_CODES = {
   SPORT10: { type: "percent", value: 10, label: "Скидка 10%" },
   START15: { type: "percent", value: 15, min: 5000, label: "Скидка 15% от 5 000 ₽" },
@@ -57,6 +58,23 @@ function readRatings(value) {
     const userRating = Number(rating?.userRating);
     if (!productById.has(id) || !Number.isFinite(total) || total < 0 || !Number.isInteger(count) || count < 0 || !Number.isInteger(userRating) || userRating < 0 || userRating > 5) return [];
     return [[id, { total, count, userRating }]];
+  }));
+}
+
+function readReviews(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).flatMap(([key, entries]) => {
+    const id = Number(key);
+    if (!productById.has(id) || !Array.isArray(entries)) return [];
+    const valid = entries.filter((review) =>
+      review &&
+      typeof review.name === "string" &&
+      typeof review.text === "string" &&
+      review.name.trim().length > 0 &&
+      review.text.trim().length > 0 &&
+      typeof review.date === "string"
+    ).slice(0, 100);
+    return [[id, valid]];
   }));
 }
 
@@ -116,7 +134,7 @@ function ProductRating({ rating, onRate, productName }) {
   );
 }
 
-function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails, rating, onRate }) {
+function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails, rating, onRate, reviewCount }) {
   return (
     <article className="react-product-card">
       <button
@@ -136,6 +154,7 @@ function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails, 
         <span className="product-category">{product.category}</span>
         <h3>{product.name}</h3>
         <ProductRating rating={rating} onRate={(value) => onRate(product.id, value)} productName={product.name} />
+        <button type="button" className="review-count-link" onClick={() => onDetails(product)}>Отзывы: {reviewCount}</button>
         <p className="product-price">{formatPrice(product.price)}</p>
         <button type="button" className="primary-button" onClick={() => onAdd(product)}>В корзину</button>
         <button type="button" className="details-button" onClick={() => onDetails(product)}>Подробнее</button>
@@ -144,11 +163,51 @@ function ProductCard({ product, onAdd, isFavorite, onToggleFavorite, onDetails, 
   );
 }
 
+function ProductReviews({ reviews, onAddReview }) {
+  const [name, setName] = useState("");
+  const [reviewText, setReviewText] = useState("");
+  const [message, setMessage] = useState("");
+
+  const submitReview = (event) => {
+    event.preventDefault();
+    const cleanName = name.trim();
+    const cleanText = reviewText.trim();
+    if (cleanName.length < 2 || cleanText.length < 5) {
+      setMessage("Укажите имя и напишите отзыв длиной не менее 5 символов.");
+      return;
+    }
+    onAddReview({ name: cleanName, text: cleanText, date: new Date().toLocaleDateString("ru-RU") });
+    setName("");
+    setReviewText("");
+    setMessage("Спасибо! Ваш отзыв добавлен.");
+  };
+
+  return (
+    <section className="reviews-section" aria-label="Отзывы о товаре">
+      <div className="reviews-heading"><h3>Отзывы покупателей</h3><span>{reviews.length}</span></div>
+      {reviews.length ? <div className="reviews-list">{[...reviews].reverse().map((review, index) => (
+        <article className="review-item" key={review.id || `${review.date}-${review.name}-${index}`}>
+          <div className="review-meta"><strong>{review.name}</strong><time>{review.date}</time></div>
+          <p>{review.text}</p>
+        </article>
+      ))}</div> : <p className="reviews-empty">Пока нет отзывов. Будьте первым, кто поделится впечатлением!</p>}
+      <form className="review-form" onSubmit={submitReview}>
+        <h4>Оставить отзыв</h4>
+        <label>Ваше имя<input value={name} onChange={(event) => setName(event.target.value)} placeholder="Как к вам обращаться" minLength={2} maxLength={50} required /></label>
+        <label>Ваш отзыв<textarea value={reviewText} onChange={(event) => setReviewText(event.target.value)} placeholder="Расскажите о товаре..." rows={4} minLength={5} maxLength={600} required /></label>
+        {message && <p className="review-form-message" role="status">{message}</p>}
+        <button type="submit" className="primary-button">Опубликовать отзыв</button>
+      </form>
+    </section>
+  );
+}
+
 function App() {
   const [cart, setCart] = useState(() => readStorage(CART_KEY, [], readCart));
   const [favorites, setFavorites] = useState(() => readStorage(FAVORITES_KEY, [], readIds));
   const [recentIds, setRecentIds] = useState(() => readStorage(RECENT_KEY, [], readIds));
   const [ratings, setRatings] = useState(() => readStorage(RATINGS_KEY, {}, readRatings));
+  const [reviews, setReviews] = useState(() => readStorage(REVIEWS_KEY, {}, readReviews));
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Все категории");
   const [sorting, setSorting] = useState("default");
@@ -175,6 +234,10 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem(RATINGS_KEY, JSON.stringify(ratings)); } catch { setToast("Не удалось сохранить оценки товаров."); }
   }, [ratings]);
+
+  useEffect(() => {
+    try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews)); } catch { setToast("Не удалось сохранить отзывы."); }
+  }, [reviews]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -315,6 +378,16 @@ function App() {
 
   const getRating = (id) => ratings[id] || { total: 0, count: 0, userRating: 0 };
 
+  const addReview = (productId, review) => {
+    setReviews((current) => ({
+      ...current,
+      [productId]: [...(current[productId] || []), { ...review, id: Date.now() }]
+    }));
+    setToast("Отзыв опубликован");
+  };
+
+  const getReviews = (id) => reviews[id] || [];
+
   const toggleFavorite = (id) => {
     const wasFavorite = favorites.includes(id);
     setFavorites((current) => wasFavorite ? current.filter((itemId) => itemId !== id) : [...current, id]);
@@ -376,7 +449,7 @@ function App() {
             <label className="favorites-filter"><input type="checkbox" checked={favoritesOnly} onChange={(event) => setFavoritesOnly(event.target.checked)} /> Только избранное</label>
             <button type="button" className="text-button" onClick={resetFilters}>Сбросить фильтры</button>
           </div>
-          {filteredProducts.length ? <div className="react-products">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} rating={getRating(product.id)} onRate={rateProduct} />)}</div> : <div className="empty-state"><strong>Ничего не найдено</strong><p>Измените поисковый запрос или сбросьте фильтры.</p><button type="button" className="secondary-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
+          {filteredProducts.length ? <div className="react-products">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onDetails={setSelectedProduct} rating={getRating(product.id)} onRate={rateProduct} reviewCount={getReviews(product.id).length} />)}</div> : <div className="empty-state"><strong>Ничего не найдено</strong><p>Измените поисковый запрос или сбросьте фильтры.</p><button type="button" className="secondary-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
         </section>
 
         <section className="favorites-section" id="favorites">
@@ -422,7 +495,7 @@ function App() {
         <div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <button type="button" className="modal-close" onClick={() => setSelectedProduct(null)} aria-label="Закрыть окно">×</button>
           <img src={selectedProduct.image} alt={selectedProduct.name} />
-          <div className="modal-info"><span className="product-category">{selectedProduct.category}</span><h2 id="modal-title">{selectedProduct.name}</h2><ProductRating rating={getRating(selectedProduct.id)} onRate={(value) => rateProduct(selectedProduct.id, value)} productName={selectedProduct.name} /><p>{selectedProduct.description}</p><h3>Характеристики</h3><ul>{selectedProduct.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><strong className="modal-price">{formatPrice(selectedProduct.price)}</strong><button type="button" className="primary-button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Добавить в корзину</button></div>
+          <div className="modal-info"><span className="product-category">{selectedProduct.category}</span><h2 id="modal-title">{selectedProduct.name}</h2><ProductRating rating={getRating(selectedProduct.id)} onRate={(value) => rateProduct(selectedProduct.id, value)} productName={selectedProduct.name} /><p>{selectedProduct.description}</p><h3>Характеристики</h3><ul>{selectedProduct.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><strong className="modal-price">{formatPrice(selectedProduct.price)}</strong><button type="button" className="primary-button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Добавить в корзину</button><ProductReviews reviews={getReviews(selectedProduct.id)} onAddReview={(review) => addReview(selectedProduct.id, review)} /></div>
         </div>
       </div>}
 
