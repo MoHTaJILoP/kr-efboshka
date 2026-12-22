@@ -15,12 +15,19 @@
   <script src="js/order.js" defer></script>
 </head>
 <body class="order-page">
-<header class="site-header"><div class="site-header__inner">
-  <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
-  <nav class="site-nav" aria-label="Основная навигация"><ul class="site-nav__list">
-    <li><a href="index.html" class="site-nav__link">Главная</a></li><li><a href="catalog.html" class="site-nav__link">Каталог</a></li><li><a href="order.html" class="site-nav__link site-nav__link--active" aria-current="page">Корзина</a></li><li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
-  </ul></nav>
-</div></header>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo">SPORT<span>ZONE</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+          <li><a href="order.html" class="site-nav__link site-nav__link--active" data-cart-link aria-current="page">Корзина <span class="cart-nav-count" data-cart-count>0</span></a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 <main class="cart-main"><div class="cart-container">
   <div class="cart-breadcrumb"><a href="catalog.html">Каталог</a><span>/</span><span>Корзина</span></div>
   <div class="cart-heading"><div><span class="cart-eyebrow">SPORTZONE / ПОКУПКИ</span><h1>Корзина</h1><p>Проверьте товары и оформите заказ за пару минут.</p></div><a href="catalog.html" class="cart-continue">← Продолжить покупки</a></div>
