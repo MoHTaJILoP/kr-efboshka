@@ -1733,3 +1733,99 @@ textarea:focus-visible {
   color: #111613;
   font-size: 11px;
 }
+
+
+/* Корзина: гарантированная видимость позиций и расчёт скидки */
+.cart-section .cart-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  visibility: visible;
+  opacity: 1;
+}
+
+.cart-section .cart-item {
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  color: #f3f5f7;
+  visibility: visible;
+  opacity: 1;
+}
+
+.cart-section .cart-item-info {
+  display: block;
+  min-width: 0;
+  color: #f3f5f7;
+}
+
+.cart-section .cart-item-info h3 {
+  color: #f6f7f8;
+  overflow-wrap: anywhere;
+}
+
+.cart-section .cart-item-info p {
+  color: #aeb8bd;
+}
+
+.cart-section .cart-item > img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  padding: 5px;
+  box-sizing: border-box;
+  background: #202629;
+}
+
+.cart-price-breakdown {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.cart-price-breakdown > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #cbd4c8;
+  font-size: 14px;
+}
+
+.cart-price-breakdown > div:first-child strong {
+  color: #f3f5f7;
+}
+
+.cart-price-breakdown .discount-row {
+  margin: 0;
+}
+
+.cart-price-breakdown .cart-total {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .cart-section .cart-item {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .cart-section .cart-item > img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .cart-section .cart-item-controls {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
