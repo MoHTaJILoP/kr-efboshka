@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/redesign.css">
   <link rel="stylesheet" href="css/product-page.css">
+  <script src="js/cart.js" defer></script>
   <script src="js/product.js" defer></script>
   <link rel="stylesheet" href="css/theme-refresh.css">
+  <link rel="stylesheet" href="css/cart.css">
 </head>
 <body>
   <header class="site-header">
@@ -40,7 +42,8 @@
             <h2 id="product-subtitle">Описание товара</h2>
             <p id="product-description"></p>
             <p class="product-card__price" id="product-price"></p>
-            <a href="order.html" class="product-card__button">Заказать товар</a>
+            <button type="button" class="product-card__button" id="add-product-to-cart">Добавить в корзину</button>
+            <a href="order.html" class="product-page__cart-link">Перейти в корзину</a>
             <div class="product-page__characteristics">
               <h3>Характеристики товара</h3>
               <table class="characteristics-table">

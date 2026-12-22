@@ -1,140 +1,59 @@
 (() => {
-  const form = document.getElementById("order-form");
-  if (!form) return;
-
-  const rows = [...form.querySelectorAll(".order-product")];
-  const summary = document.getElementById("order-summary-items");
-  const totalNode = document.getElementById("order-total");
-  const hint = document.getElementById("order-selection-hint");
-  const success = document.getElementById("order-success");
-  const successDetails = document.getElementById("order-success-details");
-  const closeButton = document.getElementById("order-success-close");
-
-  const formatPrice = (value) =>
-    new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(value) + " ₽";
-
-  const escapeHtml = (value) =>
-    String(value).replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[char]);
-
-  function getSelected() {
-    return rows
-      .filter((row) => row.querySelector(".order-product__check").checked)
-      .map((row) => {
-        const checkbox = row.querySelector(".order-product__check");
-        const quantityInput = row.querySelector('input[type="number"]');
-        const quantity = Math.min(99, Math.max(1, Number(quantityInput.value) || 1));
-        const price = Number(row.dataset.price);
-        return {
-          id: checkbox.value,
-          name: row.querySelector(".order-product__name").textContent.trim(),
-          quantity,
-          price,
-          subtotal: price * quantity
-        };
-      });
+  const cartApi=window.SportzoneCart;
+  const list=document.getElementById("cart-items");
+  if(!cartApi||!list) return;
+  const form=document.getElementById("checkout-form");
+  const empty=document.getElementById("cart-empty");
+  const content=document.getElementById("cart-content");
+  const subtotalNode=document.getElementById("cart-subtotal");
+  const deliveryNode=document.getElementById("cart-delivery");
+  const totalNode=document.getElementById("cart-total");
+  const countNode=document.getElementById("cart-item-count");
+  const success=document.getElementById("checkout-success");
+  const addressGroup=document.getElementById("address-group");
+  const deliverySelect=document.getElementById("delivery-method");
+  const money=cartApi.format;
+  const escape=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  function render(){
+    const cart=cartApi.read();
+    const entries=Object.entries(cart).filter(([id,qty])=>cartApi.products[id]&&Number(qty)>0);
+    const count=entries.reduce((sum,[,qty])=>sum+Number(qty),0);
+    const subtotal=entries.reduce((sum,[id,qty])=>sum+cartApi.products[id].price*Number(qty),0);
+    const delivery=entries.length&&deliverySelect.value==="courier"?500:0;
+    empty.hidden=entries.length>0; content.hidden=entries.length===0;
+    list.innerHTML=entries.map(([id,qty])=>{const p=cartApi.products[id];return `<article class="cart-item" data-cart-row="${id}">
+      <img class="cart-item__image" src="${p.image}" alt="${escape(p.alt)}" loading="lazy">
+      <div class="cart-item__info"><a class="cart-item__name" href="product.html?id=${encodeURIComponent(id)}">${escape(p.name)}</a><span class="cart-item__unit">${money(p.price)} / шт.</span>
+      <button class="cart-item__remove" type="button" data-remove="${id}">Удалить</button></div>
+      <div class="cart-item__controls"><div class="quantity-control"><button type="button" aria-label="Уменьшить количество" data-qty-minus="${id}">−</button><span>${qty}</span><button type="button" aria-label="Увеличить количество" data-qty-plus="${id}">+</button></div><strong>${money(p.price*Number(qty))}</strong></div>
+    </article>`;}).join("");
+    subtotalNode.textContent=money(subtotal); deliveryNode.textContent=delivery?money(delivery):"Бесплатно"; totalNode.textContent=money(subtotal+delivery); countNode.textContent=count;
+    cartApi.updateBadges();
   }
-
-  function renderOrder() {
-    let selected = getSelected();
-    let total = 0;
-
-    rows.forEach((row) => {
-      const checkbox = row.querySelector(".order-product__check");
-      const quantity = row.querySelector('input[type="number"]');
-      const isSelected = checkbox.checked;
-
-      row.classList.toggle("is-selected", isSelected);
-      quantity.disabled = !isSelected;
-
-      if (isSelected) {
-        const normalized = Math.min(99, Math.max(1, Number(quantity.value) || 1));
-        if (document.activeElement !== quantity) quantity.value = normalized;
-      }
-    });
-
-    selected = getSelected();
-
-    if (selected.length === 0) {
-      summary.innerHTML = '<p class="order-summary__empty">Выберите товары, чтобы увидеть их здесь.</p>';
-      hint.textContent = "Пока ничего не выбрано. Можно добавить несколько товаров.";
-    } else {
-      summary.innerHTML = selected.map((item) => {
-        total += item.subtotal;
-        return '<div class="order-summary__item"><span>' +
-          escapeHtml(item.name) + ' <small>× ' + item.quantity +
-          '</small></span><strong>' + formatPrice(item.subtotal) + '</strong></div>';
-      }).join("");
-
-      hint.textContent = "Выбрано товаров: " + selected.length +
-        ". Для каждой позиции можно указать своё количество.";
-    }
-
-    totalNode.textContent = formatPrice(total);
-    return selected;
-  }
-
-  rows.forEach((row) => {
-    const checkbox = row.querySelector(".order-product__check");
-    const quantity = row.querySelector('input[type="number"]');
-
-    checkbox.addEventListener("change", renderOrder);
-    quantity.addEventListener("input", renderOrder);
-    quantity.addEventListener("change", () => {
-      quantity.value = Math.min(99, Math.max(1, Number(quantity.value) || 1));
-      renderOrder();
-    });
-    quantity.addEventListener("blur", () => {
-      if (checkbox.checked) {
-        quantity.value = Math.min(99, Math.max(1, Number(quantity.value) || 1));
-        renderOrder();
-      }
-    });
+  list.addEventListener("click",event=>{
+    const remove=event.target.closest("[data-remove]");
+    const plus=event.target.closest("[data-qty-plus]");
+    const minus=event.target.closest("[data-qty-minus]");
+    if(remove) cartApi.remove(remove.dataset.remove);
+    if(plus){const cart=cartApi.read();cartApi.set(plus.dataset.qtyPlus,(Number(cart[plus.dataset.qtyPlus])||0)+1);}
+    if(minus){const cart=cartApi.read();cartApi.set(minus.dataset.qtyMinus,(Number(cart[minus.dataset.qtyMinus])||0)-1);}
+    render();
   });
-
-  const requestedProduct = new URLSearchParams(window.location.search).get("product");
-  if (requestedProduct) {
-    const requestedRow = rows.find((row) => row.dataset.product === requestedProduct);
-    if (requestedRow) requestedRow.querySelector(".order-product__check").checked = true;
-  }
-
-  renderOrder();
-
-  form.addEventListener("submit", (event) => {
+  deliverySelect.addEventListener("change",()=>{addressGroup.hidden=deliverySelect.value!=="courier";document.getElementById("delivery-address").required=deliverySelect.value==="courier";render();});
+  form.addEventListener("submit",event=>{
     event.preventDefault();
-
-    const selected = renderOrder();
-    if (selected.length === 0) {
-      hint.textContent = "Сначала выберите хотя бы один товар.";
-      document.getElementById("products-heading").scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    const customerName = document.getElementById("customer-name").value.trim();
-    const deliverySelect = document.getElementById("delivery");
-    const deliveryName = deliverySelect.options[deliverySelect.selectedIndex].text;
-    const total = selected.reduce((sum, item) => sum + item.subtotal, 0);
-
-    successDetails.innerHTML =
-      '<p><strong>Покупатель:</strong> ' + escapeHtml(customerName) + '</p>' +
-      '<ul>' + selected.map((item) =>
-        '<li>' + escapeHtml(item.name) + ' — ' + item.quantity +
-        ' шт. · ' + formatPrice(item.subtotal) + '</li>'
-      ).join("") + '</ul>' +
-      '<p><strong>Способ получения:</strong> ' + escapeHtml(deliveryName) + '</p>' +
-      '<p><strong>Итого:</strong> ' + formatPrice(total) + '</p>';
-
-    success.hidden = false;
-    success.scrollIntoView({ behavior: "smooth", block: "center" });
+    if(!cartApi.count()){render();return;}
+    if(!form.reportValidity()) return;
+    const cart=cartApi.read();
+    const lines=Object.entries(cart).filter(([id,qty])=>cartApi.products[id]&&qty>0).map(([id,qty])=>({name:cartApi.products[id].name,quantity:qty,price:cartApi.products[id].price}));
+    const total=lines.reduce((sum,item)=>sum+item.price*item.quantity,0)+(deliverySelect.value==="courier"?500:0);
+    const order={number:"SZ-"+Date.now().toString().slice(-7),date:new Date().toLocaleString("ru-RU"),customer:{name:form.elements.customerName.value,phone:form.elements.customerPhone.value,email:form.elements.customerEmail.value},delivery:deliverySelect.value,address:form.elements.deliveryAddress.value,items:lines,total};
+    try{localStorage.setItem("sportzone-last-order",JSON.stringify(order));}catch{}
+    cartApi.removeAll?.();
+    localStorage.removeItem("sportzone-cart");
+    form.hidden=true; document.querySelector(".checkout-summary").hidden=true; success.hidden=false;
+    success.innerHTML='<div class="checkout-success__mark">✓</div><h2>Заказ оформлен!</h2><p>Номер заказа: <strong>'+escape(order.number)+'</strong></p><p>Спасибо, '+escape(order.customer.name)+'! Заказ сохранён в демонстрационном режиме.</p><a class="checkout-button" href="catalog.html">Вернуться в каталог</a>';
+    cartApi.updateBadges();
   });
-
-  closeButton.addEventListener("click", () => {
-    window.location.href = "catalog.html";
-  });
+  render();
 })();
