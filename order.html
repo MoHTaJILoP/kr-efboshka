@@ -171,5 +171,15 @@
   </div>
 </footer>
 
+<script>
+  const requestedProduct = new URLSearchParams(window.location.search).get("product");
+  const productSelect = document.getElementById("product");
+  if (requestedProduct && productSelect) {
+    const matchingOption = Array.from(productSelect.options).find(
+      (option) => option.value === requestedProduct
+    );
+    if (matchingOption) productSelect.value = requestedProduct;
+  }
+</script>
 </body>
 </html>
