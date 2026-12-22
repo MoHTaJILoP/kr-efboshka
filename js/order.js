@@ -21,9 +21,9 @@
     const subtotal=entries.reduce((sum,[id,qty])=>sum+cartApi.products[id].price*Number(qty),0);
     const delivery=entries.length&&deliverySelect.value==="courier"?500:0;
     empty.hidden=entries.length>0; content.hidden=entries.length===0;
-    list.innerHTML=entries.map(([id,qty])=>{const p=cartApi.products[id];return `<article class="cart-item" data-cart-row="${id}">
+    list.innerHTML=entries.map(([id,qty])=>{const p=cartApi.products[id];const sizes=(()=>{try{return JSON.parse(localStorage.getItem("sportzone-cart-sizes")||"{}")}catch{return {}}})();const size=sizes[id]?" · Размер "+sizes[id]:"";return `<article class="cart-item" data-cart-row="${id}">
       <img class="cart-item__image" src="${p.image}" alt="${escape(p.alt)}" loading="lazy">
-      <div class="cart-item__info"><a class="cart-item__name" href="product.html?id=${encodeURIComponent(id)}">${escape(p.name)}</a><span class="cart-item__unit">${money(p.price)} / шт.</span>
+      <div class="cart-item__info"><a class="cart-item__name" href="product.html?id=${encodeURIComponent(id)}">${escape(p.name)}${size}</a><span class="cart-item__unit">${money(p.price)} / шт.</span>
       <button class="cart-item__remove" type="button" data-remove="${id}">Удалить</button></div>
       <div class="cart-item__controls"><div class="quantity-control"><button type="button" aria-label="Уменьшить количество" data-qty-minus="${id}">−</button><span>${qty}</span><button type="button" aria-label="Увеличить количество" data-qty-plus="${id}">+</button></div><strong>${money(p.price*Number(qty))}</strong></div>
     </article>`;}).join("");
@@ -48,7 +48,7 @@
     const lines=Object.entries(cart).filter(([id,qty])=>cartApi.products[id]&&qty>0).map(([id,qty])=>({name:cartApi.products[id].name,quantity:qty,price:cartApi.products[id].price}));
     const total=lines.reduce((sum,item)=>sum+item.price*item.quantity,0)+(deliverySelect.value==="courier"?500:0);
     const order={number:"SZ-"+Date.now().toString().slice(-7),date:new Date().toLocaleString("ru-RU"),customer:{name:form.elements.customerName.value,phone:form.elements.customerPhone.value,email:form.elements.customerEmail.value},delivery:deliverySelect.value,address:form.elements.deliveryAddress.value,items:lines,total};
-    try{localStorage.setItem("sportzone-last-order",JSON.stringify(order));}catch{}
+    try{localStorage.setItem("sportzone-last-order",JSON.stringify(order));const history=JSON.parse(localStorage.getItem("sportzone-orders")||"[]");history.unshift(order);localStorage.setItem("sportzone-orders",JSON.stringify(history.slice(0,20)));}catch{}
     cartApi.removeAll?.();
     localStorage.removeItem("sportzone-cart");
     form.hidden=true; document.querySelector(".checkout-summary").hidden=true; success.hidden=false;
