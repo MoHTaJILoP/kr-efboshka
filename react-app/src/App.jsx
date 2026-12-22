@@ -90,7 +90,7 @@ function SaleCountdown() {
       <div className="sale-copy">
         <span className="section-kicker">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</span>
         <h2>{remaining > 0 ? "Зимняя распродажа" : "Акция завершена"}</h2>
-        <p>{remaining > 0 ? "Успейте выбрать спортивные товары по специальным ценам до конца года." : "Следите за обновлениями — скоро появятся новые предложения."}</p>
+        <p>{remaining > 0 ? "Используйте промокоды и получите скидку на заказ. Предложение действует до 1 января." : "Следите за обновлениями — скоро появятся новые предложения."}</p>
       </div>
       {remaining > 0 && <div className="countdown" aria-label={`До окончания акции: ${time.days} дней, ${time.hours} часов, ${time.minutes} минут, ${time.seconds} секунд`}>
         {[[ "дн.", time.days ], [ "час.", time.hours ], [ "мин.", time.minutes ], [ "сек.", time.seconds ]].map(([label, value]) => (
@@ -253,8 +253,14 @@ function App() {
   };
 
   const removeFromCart = (id) => {
+    const nextCart = cart.filter((item) => item.id !== id);
     setOrderSuccess("");
-    setCart((current) => current.filter((item) => item.id !== id));
+    setCart(nextCart);
+    if (!nextCart.length) {
+      setAppliedPromo("");
+      setPromoInput("");
+      setPromoMessage("");
+    }
     setToast("Товар удалён из корзины");
   };
 
